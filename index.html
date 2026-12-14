@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es" class="js-anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuarzo Studio</title>
+<meta name="claude:search" content="One-page website for Cuarzo Studio, a Madrid studio making realistic 3D product ads for jewelry and cosmetics brands. Visitors see the work, how the process works, the price and how to get in touch. Cream and ink editorial look with a huge serif headline, rich scroll animations, in Spanish with an English switch.">
+<meta name="description" content="Anuncios 3D realistas para marcas de joyería y cosmética. Madrid. Primer borrador en 1 a 2 días laborables.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://cuarzostudio.es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuarzo Studio · Anuncios que paran el scroll">
+<meta property="og:description" content="Estudio de anuncios 3D para marcas de joyería y cosmética. Madrid.">
+<meta property="og:url" content="https://cuarzostudio.es/">
+<meta property="og:image" content="https://cuarzostudio.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDE8E0">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<style>
+/* brand is cream: always light */
+:root{color-scheme:light;--cream:#EDE8E0;--ink:#1A1A1A;--bg:#EDE8E0;--fg:#1A1A1A;--soft:#5b5750;--line:#1a1a1a2e;--card:#e4ded4}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.big,.secs,.steps b{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,56px)}
+h3{font-size:28px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mark{font:500 12px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark b{font:300 34px/1 "Cormorant Garamond",serif;letter-spacing:0}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul{position:relative}
+nav ul a{position:relative;z-index:1;display:block;padding:8px 14px;margin:0 -14px;text-decoration:none;color:var(--soft);transition:color .35s}
+nav ul a:hover,nav ul a:focus-visible{color:var(--bg)}
+nav .pill{position:absolute;z-index:0;top:50%;left:0;height:38px;margin-top:-19px;border-radius:99px;background:var(--fg);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,1.4,.3,1),width .55s cubic-bezier(.2,1.4,.3,1),opacity .25s}
+.roll{display:inline-flex;overflow:hidden;vertical-align:top;line-height:1.35}
+.roll i{display:inline-block;font-style:normal;white-space:pre;position:relative;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll i::after{content:attr(data-c);position:absolute;left:0;top:100%;font:inherit;color:inherit}
+nav ul a:hover .roll i,nav ul a:focus-visible .roll i{transform:translateY(-100%)}
+nav ul li{display:flex}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.navr{display:flex;align-items:center;gap:6px}
+.mark{white-space:nowrap}
+@media(max-width:440px){.ic{display:none}.mark{letter-spacing:.22em}}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--fg)}.ic:hover{background:var(--line)}
+.lang{margin-left:6px;display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:500 12px Inter,sans-serif;border:0;background:none;color:var(--soft);padding:8px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+@media(max-width:760px){nav ul{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--fg);background:var(--fg);color:var(--bg)}
+.btn.ghost{background:none;color:var(--fg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #9b8cff;outline-offset:3px}
+
+.hero{min-height:calc(100svh - 64px);display:flex;align-items:center}
+.hero .copy{width:100%;max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,120px) clamp(16px,4vw,40px);display:grid;gap:32px}
+.hero h1{font-size:clamp(60px,10.5vw,168px);line-height:.95;max-width:9.5em}
+.hook{justify-self:start;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:10px 16px}
+.hook:hover{color:var(--fg);border-color:var(--fg)}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9b99a;box-shadow:0 0 0 0 #c9b99a88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #c9b99a00}100%{box-shadow:0 0 0 0 #c9b99a00}}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;border-top:1px solid var(--line);padding-top:28px}
+.hero .copy p{font-size:18px;color:var(--soft);max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes sw{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.tline{position:relative;height:1px;background:var(--line);margin:8px 0 40px}
+.tline i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+.tline span{position:absolute;top:12px;white-space:nowrap;font-size:12px;color:var(--soft);transform:translateX(-50%)}.tline span:first-of-type{transform:none}.tline span:last-of-type{transform:translateX(-100%)}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.method .at{font:300 clamp(56px,6vw,88px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;display:block;margin-bottom:6px}
+.method div{padding-top:20px;display:grid;gap:10px;align-content:start}
+.method small{font-size:13px;color:var(--soft)}
+.method h3{font-size:30px}
+.method p{color:var(--soft);font-size:15px}
+@media(max-width:760px){.method{grid-template-columns:1fr}}
+.secs{font:300 clamp(110px,18vw,240px)/.85 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum";margin-bottom:28px;display:flex;align-items:baseline;gap:.08em}
+.secs small{font-size:.28em}
+.statement .src{margin-top:28px;font:13px/1.5 Inter,sans-serif;color:var(--soft)}
+.slot{transform-style:preserve-3d;will-change:transform}
+@media(prefers-reduced-motion:no-preference){@keyframes sw{0%,100%{background-position:100% 0}50%{background-position:0 0}}}
+
+section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.head p{color:var(--soft);font-size:17px;max-width:32em}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.slot{aspect-ratio:4/5;border-radius:4px;background:radial-gradient(ellipse at 50% 30%,#2b2825,#0e0e0e 70%);color:#ede8e0;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.slot span{font-size:13px;color:#ede8e099}
+.slot h3{font-size:30px}
+.slot h3>span{font-size:inherit;color:#EDE8E0}
+
+.slot video{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.slot.real{padding:0;position:relative;overflow:hidden;background:#0d0c0b}.slot.real video{position:absolute;inset:0}.slot.real .sl-t{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,#0d0c0bcc);display:grid;gap:6px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--fg)}
+.steps div{padding:24px 24px 0 0;display:grid;gap:10px;align-content:start}
+.steps b{font:300 56px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.steps h3{font-size:26px}
+.steps p{color:var(--soft);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+.dark{background:#141414;color:#EDE8E0;border:0}
+.dark .soft,.dark li{color:#b9b3a9}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.big{font:300 clamp(88px,13vw,168px)/.9 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.big s{font-size:.32em;color:#8f897f}
+.price ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.price li{padding-left:22px;position:relative}.price li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border:1px solid #EDE8E0;transform:rotate(45deg)}
+.price .btn{background:#EDE8E0;color:#141414;border-color:#EDE8E0;margin-top:32px}
+@media(max-width:860px){.price{grid-template-columns:1fr}}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.about p{font:400 17px/1.75 Inter,sans-serif;color:#47433d;max-width:34em;text-wrap:pretty}
+.about p em{font-style:italic;color:var(--fg)}
+.about .lede{font-weight:500;color:var(--fg)}
+.about p+p{margin-top:16px}
+.award{margin-top:clamp(28px,4vw,48px);background:#141414;color:#EDE8E0;border-radius:4px;padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;position:relative;overflow:hidden}
+.award::before{content:"";grid-column:2;grid-row:1;align-self:stretch;background:#c9b99a66}
+.award::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff14 45%,transparent 60%) 0 0/250% 100%;animation:sh 6s linear infinite;pointer-events:none}
+.aw-l{grid-column:1;grid-row:1;display:grid;gap:2px}.aw-l span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b9b3a9}
+.aw-l strong{font:italic 300 clamp(56px,7vw,92px)/1 "Cormorant Garamond",serif;color:#c9b99a}
+.aw-r{grid-column:3;grid-row:1;display:grid;gap:6px}.aw-r b{font:300 clamp(32px,3.6vw,48px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}.aw-r span{font-size:14px;color:#b9b3a9}
+@media(max-width:520px){.award{grid-template-columns:1fr}.award::before{display:none}.aw-r{grid-column:1;grid-row:2}}
+.creds{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg)}
+.creds li{padding:16px 12px 0 0;display:grid;gap:4px}
+.creds b{font:300 clamp(24px,2.4vw,32px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.creds span{font-size:13px;color:var(--soft)}.creds b .u{font:inherit;color:inherit}
+.about .who{font:400 clamp(28px,3vw,38px)/1.2 "Cormorant Garamond",serif;letter-spacing:-.01em;color:var(--fg);max-width:20em;margin-bottom:28px;text-wrap:balance}
+.about p.who+p{border-top:1px solid var(--line);padding-top:28px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+.faq{border-top:1px solid var(--fg)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 40px;align-items:center;gap:16px;padding:26px 0;font:500 clamp(24px,2.4vw,32px)/1.2 "Cormorant Garamond",serif;letter-spacing:-.01em;color:var(--fg);min-height:44px}
+.faq summary .n{font:italic 400 22px/1 "Cormorant Garamond",serif;color:#a8916a;font-variant-numeric:lining-nums}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:300 20px/1 Inter,sans-serif;font-style:normal;transition:transform .35s,background-color .25s,color .25s}
+.faq summary:hover i{background:var(--fg);color:var(--bg)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq p{margin:-6px 0 28px 72px;color:#3a3631;font:500 clamp(19px,1.5vw,21px)/1.55 "Cormorant Garamond",serif;max-width:36em}
+@media(max-width:560px){.faq summary{grid-template-columns:36px minmax(0,1fr) 36px;gap:12px}.faq p{margin-left:48px}}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact a{display:grid;gap:8px;padding:26px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--fg);transition:background .3s,color .3s,border-color .3s}
+.contact a:hover,.contact a:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.contact .lb{display:flex;align-items:center;gap:8px;font-size:13px;color:inherit;opacity:.7}
+.contact .go{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:500 13px/1 Inter,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px;justify-self:start}
+.contact .go b{font-weight:400;font-size:16px;transition:transform .3s}
+.contact a:hover .go b{transform:translate(3px,-3px)}
+.contact strong{font:300 26px/1.2 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .note{flex-basis:100%;font-size:12px;opacity:.75}
+.steps{position:relative;border-top:0}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--fg);transform-origin:left;transform:scaleX(var(--line-s,1))}
+.btn{will-change:transform}
+.shine{background:linear-gradient(110deg,var(--bg) 40%,#c9b99a 50%,var(--bg) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:no-preference){.shine{animation:sh 4s linear infinite}@keyframes sh{to{background-position:-250% 0}}}
+.js-anim .reveal{visibility:hidden}
+.float{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;gap:4px;padding:5px;border-radius:99px;background:#1A1A1A;box-shadow:0 12px 30px #0003;transform:translateY(120px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.float.on{transform:none}
+.float a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;color:#EDE8E0;text-decoration:none;font:500 14px Inter,sans-serif}
+.float a:hover{background:#ffffff1a}
+@media(max-width:480px){.float{left:16px;right:16px;bottom:16px;justify-content:space-between}}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:#9b8cff;transform-origin:left;transform:scaleX(0);z-index:9}
+.marquee{overflow:hidden;border-top:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:48px;font:300 clamp(40px,6vw,80px)/1 "Cormorant Garamond",serif;padding-right:48px}
+.marquee em{font-style:italic;color:var(--soft)}
+.statement{padding:clamp(96px,14vw,180px) 0}
+.statement .lead{font:400 clamp(18px,1.6vw,22px)/1.5 Inter,sans-serif;color:#b9b3a9;max-width:30em;margin-bottom:clamp(48px,7vw,96px)}
+.statement .punch{font:300 clamp(48px,8vw,124px)/.98 "Cormorant Garamond",serif;max-width:11em}
+.statement .punch2{font:italic 300 clamp(32px,4.4vw,64px)/1.1 "Cormorant Garamond",serif;color:#c9b99a;margin-top:28px}
+.secs sup{font-size:.4em;vertical-align:super;color:#8f897f}
+.statement .w{opacity:.14}
+.slot{overflow:hidden}
+.bigname{overflow:hidden;padding:56px 0 0;border-top:1px solid var(--line)}
+.bigname{padding:clamp(56px,9vw,120px) 0}
+.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.5vw,52px)}
+.lockup b{font:300 clamp(120px,22vw,320px)/.8 "Cormorant Garamond",serif}
+.lockup i{width:1px;align-self:stretch;background:var(--fg);transform-origin:top}
+.lockup span{display:grid;gap:clamp(10px,2vw,30px)}
+.lockup em{font:400 clamp(28px,5.6vw,80px)/1 Inter,sans-serif;font-style:normal;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
+.lockup em+em{font-size:clamp(20px,3.9vw,56px);letter-spacing:.42em;margin-right:-.42em}
+html:not([lang=en]) [data-en]{display:none!important}
+html[lang=en] [data-es]{display:none!important}
+
+.cat{font:inherit;text-align:left;border:0;cursor:pointer;position:relative;overflow:hidden;width:100%}
+.cat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .4s,transform .8s}
+.cat:hover video{opacity:1;transform:scale(1.04)}
+.cat-top,.cat-b{position:relative;z-index:1}
+.cat:has(video)::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0d0c0bee);pointer-events:none}
+.cat-top{display:flex;justify-content:space-between;font-size:13px;color:#ede8e099}
+.cat-b{display:grid;gap:12px}
+.cat h3{font:300 clamp(30px,3vw,40px)/1 "Cormorant Garamond",serif;color:#EDE8E0}
+.cat-m{font-size:13px;color:#ede8e0aa;line-height:1.6}
+.cat-go{display:inline-flex;gap:12px;align-items:center;justify-self:start;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0d0c0b;background:#EDE8E0;border-radius:40px;padding:13px 18px;transition:background .3s}
+.cat:hover .cat-go{background:#fff}
+.cat-thumbs{display:flex}
+.cat .cat-go span,.cat .cat-go b{color:#0d0c0b!important;font-size:12px}
+.cat-thumbs img{width:38px;height:54px;object-fit:cover;border-radius:3px;border:2px solid #0d0c0b;margin-right:-10px;transition:transform .35s cubic-bezier(.2,1.4,.3,1),margin .35s}
+.cat:hover .cat-thumbs img{margin-right:4px}
+.cat:hover .cat-thumbs img:nth-child(odd){transform:translateY(-4px) rotate(-3deg)}
+.cat:hover .cat-thumbs img:nth-child(even){transform:translateY(-2px) rotate(3deg)}
+.cat-go b{font-weight:400;font-size:15px;transition:transform .3s}
+.cat:hover .cat-go b{transform:translateX(5px)}
+.cat:focus-visible{outline:2px solid #c9a96e;outline-offset:3px}
+.gal{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#0d0c0b;color:#EDE8E0}
+.gal::backdrop{background:#0d0c0bcc}
+.gal[open]{animation:galIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes galIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.gal-in{max-width:1400px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(18px,4vw,48px) 64px}
+.gal-x{position:fixed;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e040;background:#0d0c0b;color:#EDE8E0;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:2;transition:background .3s,color .3s}
+.gal-x:hover{background:#EDE8E0;color:#0d0c0b}
+.gal-k{font-size:13px;color:#ede8e099}
+.gal-h h2{font:300 clamp(44px,6vw,84px)/1 "Cormorant Garamond",serif;margin:10px 0 14px}
+.gal-h p{color:#ede8e0aa;max-width:34em;margin:0 0 36px}
+.gal-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.mood{margin:0}
+.mood-v{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2b2825,#141210 70%);display:grid;place-items:center}
+.mood-v video{width:100%;height:100%;object-fit:cover}
+.soon{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ede8e066}
+.mood figcaption{display:flex;gap:12px;padding:14px 2px 0;font-size:14px;color:#ede8e0aa}
+.mood figcaption b{font:italic 400 20px/1 "Cormorant Garamond",serif;color:#c9a96e}
+.mood figcaption strong{display:block;font:400 22px/1.1 "Cormorant Garamond",serif;color:#EDE8E0;margin-bottom:4px}
+html.gal-open{overflow:hidden}
+#trabajo .head{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+#trabajo .wk-lead{max-width:28em;font:400 clamp(20px,1.8vw,24px)/1.3 "Cormorant Garamond",serif;color:var(--fg);margin:0}
+#trabajo .wk-lead strong{display:block;font:400 clamp(24px,2.4vw,32px)/1.2 "Cormorant Garamond",serif;color:var(--fg);margin-bottom:6px}
+.soon-cat{cursor:default}.soon-cat h3,.soon-cat .cat-m{opacity:.55}
+.cat-soon{justify-self:start;font:500 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#EDE8E0;border:1px solid #ede8e055;border-radius:20px;padding:8px 12px}
+.ai{position:absolute;z-index:2;top:12px;left:12px;font:500 10px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#EDE8E0;background:#0d0c0b99;padding:5px 7px;border-radius:3px}
+.cat .ai{top:auto;bottom:auto;left:auto;right:22px;top:48px}
+.snd{position:absolute;z-index:2;right:10px;bottom:10px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#0d0c0bb3;border:1px solid #ede8e040;border-radius:20px;padding:7px 10px;cursor:pointer}
+.snd.on{background:#EDE8E0;color:#0d0c0b}
+@media(max-width:600px){.gal-g{grid-template-columns:1fr 1fr;gap:10px}.mood figcaption{font-size:13px}.mood figcaption strong{font-size:19px}}
+</style>
+</head>
+<body>
+
+<div class="float" id="float"><a href="mailto:hola@cuarzostudio.es"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>hola@cuarzostudio.es</span></a><a href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>
+<div id="bar"></div>
+<header>
+  <nav class="wrap">
+    <a class="mark" href="#top" aria-label="Cuarzo Studio"><b>C</b>Cuarzo Studio</a>
+    <ul>
+      <li><a href="#metodo"><span data-es>Método</span><span data-en>Method</span></a></li>
+      <li><a href="#trabajo"><span data-es>Trabajo</span><span data-en>Work</span></a></li>
+      <li><a href="#proceso"><span data-es>Cómo funciona</span><span data-en>How it works</span></a></li>
+      <li><a href="#precio"><span data-es>Precio</span><span data-en>Price</span></a></li>
+      <li><a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a></li>
+    </ul>
+    <div class="navr">
+      <a class="ic" href="mailto:hola@cuarzostudio.es" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      <a class="ic" href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button>
+    </div>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="copy">
+      <h1 class="reveal split"><span data-es>Anuncios que paran el scroll.</span><span data-en>Ads that stop the scroll.</span></h1>
+      <div class="row"><div>
+      <p data-es>Estudio de anuncios 3D para marcas de joyería y cosmética. Tu producto, protagonista desde el primer segundo. Primer borrador en 1 a 2 días laborables.</p>
+      <p data-en>A 3D ad studio for jewelry and cosmetics brands. Your product, the star from the very first second. First draft in 1 to 2 working days.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="mailto:hola@cuarzostudio.es?subject=Anuncio%203D"><span data-es class="shine">Pide tu anuncio</span><span data-en class="shine">Request your ad</span></a>
+        <a class="btn ghost" href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>&nbsp; @cuarzostudio.es</a>
+      </div>
+      </div>
+      <a class="hook" href="#precio"><span class="dot"></span><span data-es>Oferta de lanzamiento: 150 € por anuncio, hasta el 28 de febrero</span><span data-en>Launch offer: €150 per ad, until 28 February</span> →</a>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <section class="statement dark">
+    <div class="wrap">
+      <div class="secs"><span id="sec">1,7</span><small>s<sup>*</sup></small></div>
+      <p class="lead" data-es>Es lo que alguien mira tu post en el móvil antes de seguir bajando.</p>
+      <p class="lead" data-en>That's how long someone looks at your post on mobile before scrolling on.</p>
+      <p class="punch" id="st" data-es>Ahí se gana o se pierde un anuncio.</p>
+      <p class="punch" id="st-en" data-en>That's where an ad wins or loses.</p>
+      <p class="punch2" data-es>Nosotros diseñamos para ese segundo.</p>
+      <p class="punch2" data-en>We design for that one second.</p>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="wrap">
+      <div class="head">
+        <h2><span data-es>Anatomía de un anuncio</span><span data-en>Anatomy of an ad</span></h2>
+        <p data-es>Tres momentos deciden si alguien mira o sigue bajando. Cada anuncio está construido alrededor de ellos.</p>
+        <p data-en>Three moments decide whether someone watches or keeps scrolling. Every ad is built around them.</p>
+      </div>
+      <div class="tline" aria-hidden="true"><i id="tfill"></i><span style="left:0">0 s</span><span style="left:50%">5 s</span><span style="left:100%">10 s</span></div>
+      <div class="method" id="method"></div>
+    </div>
+  </section>
+
+  <section id="trabajo">
+    <div class="wrap">
+      <div class="head">
+        <h2><span data-es>Mi trabajo</span><span data-en>My work</span></h2>
+        <p class="wk-lead" data-es>Abre una categoría y mira cómo cambia el mismo tipo de producto según el ambiente. Elige el que encaja con tu marca.</p>
+        <p class="wk-lead" data-en>Open a category and see how the same kind of product changes with the mood. Pick the one that fits your brand.</p>
+      </div>
+      <div class="grid3" id="work"></div>
+      <div class="award">
+        <div class="aw-l"><span data-es>Producido en Blender</span><span data-en>Produced in Blender</span><strong><em>Flow</em></strong></div>
+        <div class="aw-r"><b>Óscar 2025</b><span data-es>Mejor Película de Animación. Hecha con Blender, el mismo software con el que producimos cada anuncio.</span><span data-en>Best Animated Feature. Made with Blender, the same software we use for every ad.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="gal" class="gal" aria-label="Portfolio" data-lenis-prevent>
+    <div class="gal-in">
+      <button class="gal-x" aria-label="Cerrar / Close">×</button>
+      <div class="gal-h"></div>
+      <div class="gal-g"></div>
+    </div>
+  </dialog>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="head">
+        <h2><span data-es>Cómo funciona</span><span data-en>How it works</span></h2>
+        <p data-es>Sin reuniones largas ni sorpresas. Tú conoces tu marca; yo me encargo del anuncio.</p>
+        <p data-en>No long meetings, no surprises. You know your brand; I take care of the ad.</p>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <h2><span data-es>Quién está detrás</span><span data-en>Who's behind it</span></h2>
+      <div>
+        <p class="who" data-es>Soy Nick, fundador de Cuarzo Studio. Sin agencia ni intermediarios: hablas directamente con quien hace tu anuncio.</p>
+        <p class="who" data-en>I'm Nick, founder of Cuarzo Studio. No agency, no middlemen: you talk directly to the person making your ad.</p>
+        <p data-es>Estudio en IE University en Madrid, donde trabajo cada día con marcas, marketing y cómo deciden los clientes. En Cuarzo Studio uno esa base con producción 3D en Blender: el mismo software con el que se hizo <em>Flow</em>, ganadora del Óscar 2025 a Mejor Película de Animación.</p>
+        <p data-en>I study at IE University in Madrid, working every day on brands, marketing and how customers make decisions. At Cuarzo Studio I combine that with 3D production in Blender: the same software used to make <em>Flow</em>, winner of the 2025 Oscar for Best Animated Feature.</p>
+        <p data-es>Muchas marcas de joyería y cosmética tienen un producto precioso. El problema es que en Instagram compite con miles de anuncios que se parecen entre sí, y una foto plana no hace que nadie se detenga. Un anuncio que para el scroll hace que más gente mire, recuerde tu marca y llegue a tu tienda, con el mismo presupuesto de publicidad.</p>
+        <p data-en>Plenty of jewelry and cosmetics brands have a beautiful product. The problem: on Instagram it competes with thousands of ads that all look alike, and a flat photo makes nobody stop. An ad that stops the scroll gets more people to look, remember your brand and visit your shop, on the same ad budget.</p>
+        <ul class="creds"><li><b>IE University</b><span>Madrid</span></li><li><b>1–2 <span data-es class="u">días</span><span data-en class="u">days</span></b><span data-es>Primer borrador</span><span data-en>First draft</span></li><li><b>24 h</b><span data-es>Tiempo de respuesta</span><span data-en>Reply time</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="precio" class="dark">
+    <div class="wrap price">
+      <div>
+        <h2><span data-es>Oferta de lanzamiento</span><span data-en>Launch offer</span></h2>
+        <div class="big">€<span id="pn">150</span> <s>€290</s></div>
+        <p class="soft" data-es>Por anuncio. Precio de lanzamiento, válido hasta el 28 de febrero.</p>
+        <p class="soft" data-en>Per ad. Launch price, valid until 28 February.</p>
+      </div>
+      <div>
+        <ul data-es>
+          <li>Un anuncio de 5 a 15 segundos, listo para Reels y Stories</li>
+          <li>Primer borrador en 1 a 2 días laborables</li>
+          <li>2 rondas de cambios incluidas</li>
+          <li>A cambio: tu opinión sincera, publicada como reseña</li>
+        </ul>
+        <ul data-en>
+          <li>One 5 to 15 second ad, ready for Reels and Stories</li>
+          <li>First draft in 1 to 2 working days</li>
+          <li>2 rounds of changes included</li>
+          <li>In return: your honest feedback, published as a review</li>
+        </ul>
+        <a class="btn" href="mailto:hola@cuarzostudio.es?subject=Oferta%20de%20lanzamiento"><span data-es>Quiero mi anuncio</span><span data-en>Get my ad</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head">
+        <h2><span data-es>Preguntas</span><span data-en>Questions</span></h2>
+        <p data-es>Lo que casi todas las marcas preguntan antes de empezar.</p>
+        <p data-en>What almost every brand asks before starting.</p>
+      </div>
+      <div class="faq" id="faqlist"></div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="head">
+        <h2><span data-es>Hablemos</span><span data-en>Let's talk</span></h2>
+        <p data-es>Cuéntame qué producto quieres mostrar. Te respondo en 24 horas.</p>
+        <p data-en>Tell me which product you want to show. I reply within 24 hours.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:hola@cuarzostudio.es"><span class="lb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span><strong>hola@cuarzostudio.es</strong><em class="go"><span data-es>Escribir un email</span><span data-en>Write an email</span><b>→</b></em></a>
+        <a href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener" aria-label="Instagram @cuarzostudio.es (opens in a new tab)"><span class="lb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</span><strong>@cuarzostudio.es</strong><em class="go"><span data-es>Ir a mi Instagram</span><span data-en>Go to my Instagram</span><b>↗</b></em></a>
+        <!-- WhatsApp: add when Nick gives the number -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bigname" aria-hidden="true"><div class="lockup" id="bn"><b>C</b><i></i><span><em>Cuarzo</em><em>Studio</em></span></div></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cuarzo Studio · Madrid · <a href="privacidad.html">Privacidad</a></span>
+    <span><a href="mailto:hola@cuarzostudio.es">hola@cuarzostudio.es</a> · <a href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener">Instagram</a></span>
+    <span class="note"><span data-es>* Facebook IQ (Meta), 2016: tiempo medio por contenido en el feed móvil.</span><span data-en>* Facebook IQ (Meta), 2016: average time per piece of content in the mobile feed.</span></span>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+{
+  // PORTFOLIO. Each category opens a gallery of moods. To add an ad: set video:'video/joy-noche.mp4' (and optional poster:'img/....jpg').
+  const work = [
+    {id:'joyeria', es:'Joyería', en:'Jewelry', cover:'video/joy-origen-card.mp4', coverPoster:'img/joy-origen-card.jpg', coverAi:true, moods:[
+      {es:['Invierno','Una escena de temporada que cuenta una historia.'], en:['Winter','A seasonal scene that tells a story.'], video:'video/joy-invierno.mp4', poster:'img/joy-invierno.jpg', ai:true},
+      {es:['Ritual','Lento, íntimo, romántico.'], en:['Ritual','Slow, intimate, romantic.'], video:'video/joy-ritual.mp4', poster:'img/joy-ritual.jpg', ai:true},
+      {es:['Impacto','La piedra, de cerca y con fuerza.'], en:['Impact','The stone, up close and bold.'], video:'video/joy-impacto.mp4', poster:'img/joy-impacto.jpg', ai:true},
+      {es:['Luz','Luz de día, fresco y limpio.'], en:['Daylight','Fresh, clean daylight.'], video:'video/joy-luz.mp4', poster:'img/joy-luz.jpg', ai:true},
+      {es:['Origen','El oro se funde, la luz se vuelve diamante.'], en:['Origin','Gold melts, light turns into a diamond.'], video:'video/joy-origen-reel.mp4', poster:'img/joy-origen-reel.jpg', ai:true}]},
+    {id:'cosmetica', es:'Cosmética', en:'Cosmetics', cover:'', soon:true, moods:[
+      {es:['Pureza','Blanco, agua, piel limpia.'], en:['Purity','White, water, clean skin.'], video:''},
+      {es:['Textura','Macro de la fórmula en movimiento.'], en:['Texture','Macro of the formula in motion.'], video:''},
+      {es:['Energía','Color fuerte, ritmo rápido.'], en:['Energy','Bold colour, fast rhythm.'], video:''},
+      {es:['Calma','Spa, vapor, luz suave.'], en:['Calm','Spa, steam, soft light.'], video:''}]},
+    {id:'accesorios', es:'Accesorios', en:'Accessories', cover:'', soon:true, moods:[
+      {es:['Ciudad','Calle, noche, reflejos.'], en:['City','Street, night, reflections.'], video:''},
+      {es:['Icono','El objeto como escultura.'], en:['Icon','The object as a sculpture.'], video:''},
+      {es:['Movimiento','Viento, giro, caída.'], en:['Motion','Wind, spin, fall.'], video:''},
+      {es:['Detalle','Costuras, piel, metal de cerca.'], en:['Detail','Stitching, leather, metal up close.'], video:''}]}
+  ];
+  const two = (o) => `<span data-es>${o.es}</span><span data-en>${o.en}</span>`;
+  const done = w => w.moods.filter(m => m.video).length;
+  document.getElementById('work').innerHTML = work.map((w,i)=>`
+    <${w.soon?'div':'button'} class="slot cat${w.soon?' soon-cat':''}" ${w.soon?'':`data-cat="${i}" aria-haspopup="dialog"`}>
+      ${w.cover ? `<video src="${w.cover}" ${w.coverPoster?`poster="${w.coverPoster}"`:''} muted loop playsinline autoplay preload="metadata"></video>` : ''}
+      <span class="cat-top"><span>0${i+1}</span><span>${w.soon ? '' : `${done(w)} <span data-es>anuncios</span><span data-en>ads</span>`}</span></span>
+      <span class="cat-b"><h3>${two(w)}</h3>
+      <span class="cat-m">${w.moods.map(m=>`<span data-es>${m.es[0]}</span><span data-en>${m.en[0]}</span>`).join(' · ')}</span>
+      ${w.soon ? '<span class="cat-soon"><span data-es>Próximamente</span><span data-en>Coming soon</span></span>' : `<span class="cat-thumbs">${w.moods.filter(m=>m.poster).map(m=>`<img src="${m.poster}" alt="" loading="lazy">`).join('')}</span><span class="cat-go"><span data-es>Ver los ${done(w)} anuncios</span><span data-en>See all ${done(w)} ads</span> <b>→</b></span>`}</span>
+    </${w.soon?'div':'button'}>`).join('');
+
+  // Category gallery
+  const gal = document.getElementById('gal');
+  const openGal = (i) => {
+    const w = work[i];
+    gal.querySelector('.gal-h').innerHTML = `<span class="gal-k">0${i+1} · ${done(w)} <span data-es>anuncios</span><span data-en>ads</span></span><h2>${two(w)}</h2><p><span data-es>El mismo tipo de producto, contado con estados de ánimo distintos. Elige el que encaja con tu marca.</span><span data-en>The same kind of product, told in different moods. Pick the one that fits your brand.</span></p>`;
+    gal.querySelector('.gal-g').innerHTML = w.moods.filter(m => m.video).map((m,j)=>`
+      <figure class="mood">
+        <div class="mood-v">${m.video ? `<video src="${m.video}" ${m.poster?`poster="${m.poster}"`:''} muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Sonido / Sound">♪ <span data-es>Sonido</span><span data-en>Sound</span></button>` : `<span class="soon"><span data-es>En producción</span><span data-en>In production</span></span>`}</div>
+        <figcaption><b>0${j+1}</b><span><strong><span data-es>${m.es[0]}</span><span data-en>${m.en[0]}</span></strong><span data-es>${m.es[1]}</span><span data-en>${m.en[1]}</span></span></figcaption>
+      </figure>`).join('');
+    for (const bt of gal.querySelectorAll('.snd')) bt.addEventListener('click', () => { const v = bt.parentNode.querySelector('video'); v.muted = !v.muted; v.play(); bt.classList.toggle('on', !v.muted); });
+    for (const v of gal.querySelectorAll('video')) { v.closest('.mood').addEventListener('mouseenter', () => v.play()); v.closest('.mood').addEventListener('mouseleave', () => v.pause()); if (!matchMedia('(hover: hover)').matches) v.autoplay = true, v.play(); }
+    gal.showModal(); document.documentElement.classList.add('gal-open');
+    if (window.lenis) lenis.stop();
+  };
+  for (const c of document.querySelectorAll('.cat')) c.addEventListener('click', () => openGal(+c.dataset.cat));
+  gal.addEventListener('close', () => { document.documentElement.classList.remove('gal-open'); for (const v of gal.querySelectorAll('video')) v.pause(); if (window.lenis) lenis.start(); });
+  gal.querySelector('.gal-x').addEventListener('click', () => gal.close());
+  gal.addEventListener('click', e => { if (e.target === gal) gal.close(); });
+
+  const steps = [
+    {es:['Brief','Me cuentas el producto, la marca y el ambiente. Por mensaje, email o nota de voz. Si prefieres una llamada, la hacemos en inglés.'], en:['Brief','Tell me about the product, the brand and the mood. By message, email or voice note, or a quick call in English.']},
+    {es:['Borrador','En 1 a 2 días laborables recibes el primer borrador del anuncio.'], en:['Draft','Within 1 to 2 working days you get the first draft of the ad.']},
+    {es:['Cambios','Dos rondas de cambios incluidas, hasta que esté como lo imaginas.'], en:['Changes','Two rounds of changes included, until it looks the way you pictured it.']},
+    {es:['Entrega','Archivos finales en vertical y cuadrado, listos para publicar o para tus campañas.'], en:['Delivery','Final files in vertical and square, ready to post or run as ads.']}
+  ];
+  document.getElementById('steps').innerHTML = steps.map((s,i)=>`
+    <div><b>${i+1}</b><h3><span data-es>${s.es[0]}</span><span data-en>${s.en[0]}</span></h3>
+    <p><span data-es>${s.es[1]}</span><span data-en>${s.en[1]}</span></p></div>`).join('');
+
+  const mqW = ['Para el scroll','<em>Reels</em>','Stories','<em>Meta Ads</em>','Joyería','<em>Cosmética</em>'];
+  document.getElementById('mq').innerHTML = [...mqW,...mqW].map(w=>`<span>${w}</span><span>·</span>`).join('');
+
+  const method = [
+    {at:'0,0 s', t:['Interrupción de patrón','Pattern interrupt'], h:['El primer fotograma','The first frame'], p:['Tu producto aparece desde el primer instante. Sin intro ni logo: el ojo se detiene porque no se parece a nada de lo que hay arriba o abajo.','Your product shows up from the very first instant. No intro, no logo: the eye stops because it looks like nothing above or below it.']},
+    {at:'1–5 s', t:['Sorpresa','Surprise'], h:['Un solo momento','One moment'], p:['Una única idea visual que sorprende y se queda en la cabeza. Clara, simple y pensada para tu marca.','One visual idea that surprises and sticks. Clear, simple and built around your brand.']},
+    {at:'Final', t:['Efecto de recencia','Recency effect'], h:['El último plano','The last shot'], p:['Lo último que se ve es lo que se recuerda. Por eso cada anuncio termina en tu producto y tu marca.','The last thing seen is what gets remembered. So every ad ends on your product and your brand.']}
+  ];
+  document.getElementById('method').innerHTML = method.map(m=>`<div><b class="at">${m.at}</b><small><span data-es>${m.t[0]}</span><span data-en>${m.t[1]}</span></small><h3><span data-es>${m.h[0]}</span><span data-en>${m.h[1]}</span></h3><p><span data-es>${m.p[0]}</span><span data-en>${m.p[1]}</span></p></div>`).join('');
+
+  const faq = [
+    {q:['¿Qué tengo que enviarte?','What do I need to send you?'], a:['Fotos claras de tu producto desde varios ángulos, tu logo y, si quieres, un par de anuncios que te gusten como referencia. Con eso empiezo.','Clear photos of your product from a few angles, your logo and, if you like, a couple of ads you like as reference. That\'s enough to start.']},
+    {q:['¿Cuánto tarda?','How long does it take?'], a:['El primer borrador llega en 1 a 2 días laborables desde el brief. Con los cambios, normalmente tienes el anuncio final en menos de una semana.','The first draft arrives within 1 to 2 working days after the brief. With changes, you usually have the final ad in under a week.']},
+    {q:['¿Y si no me convence?','What if I don\'t like it?'], a:['Tienes dos rondas de cambios incluidas. Me dices qué no encaja y lo ajusto hasta que esté como lo imaginas.','Two rounds of changes are included. Tell me what doesn\'t fit and I adjust it until it looks the way you pictured it.']},
+    {q:['¿En qué formatos lo recibo?','Which formats do I get?'], a:['Vertical para Reels y Stories, y cuadrado para el feed. Listo para publicar o para tus campañas en Instagram y Facebook.','Vertical for Reels and Stories, and square for the feed. Ready to post or to run in your Instagram and Facebook campaigns.']},
+    {q:['¿En qué idioma trabajamos?','Which language do we work in?'], a:['Por escrito, en español o en inglés. Las llamadas, en inglés.','In writing, Spanish or English. Calls in English.']}
+  ];
+  document.getElementById('faqlist').innerHTML = faq.map((f,i)=>`<details><summary><span class="n">0${i+1}</span><span><span data-es>${f.q[0]}</span><span data-en>${f.q[1]}</span></span><i>+</i></summary><p><span data-es>${f.a[0]}</span><span data-en>${f.a[1]}</span></p></details>`).join('');
+
+
+  // Nav: letters roll up (same font), a dark pill springs to the hovered item
+  {
+    const ul = document.querySelector('nav ul'), pill = document.createElement('span'); pill.className = 'pill'; ul.prepend(pill);
+    for (const sp of ul.querySelectorAll('a > span')) {
+      const t = sp.textContent; sp.textContent = '';
+      const r = document.createElement('span'); r.className = 'roll'; r.setAttribute('aria-hidden', 'true');
+      [...t].forEach((c, i) => { const e = document.createElement('i'); e.textContent = c; e.dataset.c = c; e.style.transitionDelay = (i * 0.018) + 's'; r.append(e); });
+      const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = t; sp.append(r, sr);
+    }
+    const go = a => { const u = ul.getBoundingClientRect(), r = a.getBoundingClientRect(); pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - u.left}px)`; pill.style.opacity = 1; };
+    for (const a of ul.querySelectorAll('a')) { a.addEventListener('mouseenter', () => go(a)); a.addEventListener('focus', () => go(a)); }
+    ul.addEventListener('mouseleave', () => pill.style.opacity = 0);
+  }
+
+  const fl = document.getElementById('float');
+  const showFl = () => fl.classList.toggle('on', scrollY > innerHeight * 0.6 && scrollY + innerHeight < document.documentElement.scrollHeight - 260);
+  addEventListener('scroll', showFl, { passive: true }); showFl();
+
+  const setLang = l => {
+    document.documentElement.lang = l;
+    for (const id of ['es','en']) document.getElementById(id).setAttribute('aria-pressed', id===l);
+    try { localStorage.setItem('lang', l) } catch(e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  document.getElementById('es').addEventListener('click', ()=>setLang('es'));
+  document.getElementById('en').addEventListener('click', ()=>setLang('en'));
+  let saved = null; try { saved = localStorage.getItem('lang') } catch(e) {}
+  if (saved) setLang(saved);
+
+  // Motion: Lenis smooth scroll + GSAP scroll reveals. Off for reduced motion or if libs fail.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && window.gsap && window.ScrollTrigger && window.Lenis) {
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = window.lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -64, duration: 1.4 }); }
+    });
+
+    // Hero headline: words blur in one by one
+    const h1 = document.querySelector('h1');
+    if (window.SplitText) {
+      const words = [];
+      for (const sp of h1.querySelectorAll('span')) words.push(...new SplitText(sp, { type: 'words' }).words);
+      gsap.set(h1, { visibility: 'visible' });
+      gsap.from(words, { opacity: 0, filter: 'blur(12px)', y: 24, duration: 1.1, ease: 'power3.out', stagger: 0.07, delay: 0.15 });
+    } else gsap.set(h1, { visibility: 'visible' });
+    gsap.from('.hero .row', { opacity: 0, y: 20, duration: 1, ease: 'power2.out', stagger: 0.1, delay: 0.6 });
+
+    // 1,7 s counts up when the statement comes into view
+    const sec = document.getElementById('sec'), so = { v: 0 };
+    gsap.to(so, { v: 1.7, duration: 1.7, ease: 'power1.out', scrollTrigger: { trigger: '.statement', start: 'top 75%' }, onUpdate: () => sec.textContent = so.v.toFixed(1).replace('.', ',') });
+    gsap.from('.punch2', { y: 30, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.punch2', start: 'top 88%' } });
+    gsap.to('#tfill', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#metodo', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    gsap.from('.method > div', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.15, scrollTrigger: { trigger: '#method', start: 'top 85%' } });
+
+    // Custom cursor (desktop): grows over links and buttons
+    if (matchMedia('(hover: hover)').matches) {
+      // Portfolio cards tilt toward the cursor
+      for (const sl of document.querySelectorAll('.slot')) {
+        sl.addEventListener('mousemove', e => { const r = sl.getBoundingClientRect(); gsap.to(sl, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 12, rotateX: -((e.clientY - r.top) / r.height - 0.5) * 12, transformPerspective: 800, duration: 0.5, ease: 'power2.out' }); });
+        sl.addEventListener('mouseleave', () => gsap.to(sl, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'elastic.out(1,0.5)' }));
+      }
+    }
+    // Stage panel unfolds from a clipped card
+
+    // Scroll progress bar
+    gsap.to('#bar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+    // Marquee: drifts on its own, speeds up and flips with scroll direction
+    const mq = gsap.to('#mq', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
+    ScrollTrigger.create({ onUpdate: self => { gsap.to(mq, { timeScale: self.direction * (1 + Math.min(Math.abs(self.getVelocity()) / 300, 5)), duration: 0.3, overwrite: true }); } });
+
+    // Statement: words light up one by one as you scroll
+    for (const id of ['st','st-en']) {
+      const el = document.getElementById(id);
+      el.innerHTML = el.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+      gsap.to(el.querySelectorAll('.w'), { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 52%', scrub: 0.4 } });
+    }
+
+    // Big name at the bottom: letters rise in
+    gsap.fromTo('.lockup', { scale: 0.55 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.bigname', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
+    const lk = gsap.timeline({ scrollTrigger: { trigger: '.bigname', start: 'top 80%' } });
+    lk.from('.lockup b', { yPercent: 40, opacity: 0, filter: 'blur(12px)', duration: 1.2, ease: 'power3.out' })
+      .from('.lockup i', { scaleY: 0, duration: 0.9, ease: 'power3.inOut' }, 0.2)
+      .from('.lockup em', { x: -30, opacity: 0, letterSpacing: '0.9em', duration: 1.2, ease: 'power3.out', stagger: 0.12 }, 0.4);
+
+    // Price band grows from a rounded card to full width
+    gsap.fromTo('#precio', { clipPath: 'inset(0% 6% 0% 6% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#precio', start: 'top 95%', end: 'top 30%', scrub: true } });
+
+    // Section headings and intros
+    for (const h of document.querySelectorAll('section h2')) {
+      const parts = window.SplitText ? [...h.querySelectorAll('span')].flatMap(sp => new SplitText(sp, { type: 'lines', mask: 'lines' }).lines) : [h];
+      gsap.from(parts, { yPercent: 100, duration: 1.1, ease: 'power4.out', stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 85%' } });
+    }
+    for (const p of document.querySelectorAll('.head p, .about p')) gsap.from(p, { y: 20, opacity: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 88%' } });
+
+    // Portfolio slots, steps, contact cards: staggered rise
+    gsap.from('.slot', { clipPath: 'inset(100% 0 0 0)', y: 40, duration: 1.3, ease: 'power4.out', stagger: 0.15, scrollTrigger: { trigger: '#work', start: 'top 80%' } });
+    gsap.fromTo('.steps', { '--line-s': 0 }, { '--line-s': 1, duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
+    gsap.from('.steps > div', { y: 30, opacity: 0, duration: 0.9, ease: 'power2.out', stagger: 0.12, scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
+    gsap.from('.contact a', { y: 30, opacity: 0, duration: 0.9, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: '.contact', start: 'top 88%' } });
+
+    // Price ticks down from 290 to 150
+    const pn = document.getElementById('pn'), o = { v: 290 };
+    gsap.to(o, { v: 150, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#precio', start: 'top 70%' }, onUpdate: () => pn.textContent = Math.round(o.v) });
+    gsap.from('.price li', { x: -20, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.price ul', start: 'top 85%' } });
+
+    // Buttons lean slightly toward the cursor (desktop only)
+    if (matchMedia('(hover: hover)').matches) for (const b of document.querySelectorAll('.btn')) {
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3.out' }); });
+      b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' }));
+    }
+  } else {
+    document.querySelector('h1').style.visibility = 'visible';
+  }
+}
+</script>
+</body>
+</html>
