@@ -227,32 +227,33 @@ html[lang=en] [data-es]{display:none!important}
 .gal::backdrop{background:#1a1a1acc}
 .gal[open]{animation:galIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes galIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.gal-in{height:100%;display:flex;flex-direction:column;padding:clamp(76px,6vw,92px) 0 clamp(20px,3vh,32px)}
+.gal-in{height:100%;display:flex;flex-direction:column;padding:18px 0 22px}
 .gal-x{position:fixed;top:18px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #1a1a1a33;background:#EDE8E0;color:#1A1A1A;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:3;transition:background .3s,color .3s}
 .gal-x:hover{background:#1A1A1A;color:#EDE8E0}
 .gal-x:focus{outline:none}.gal-x:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px}
-.gal-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(18px,4vw,64px);margin-bottom:clamp(18px,3vh,32px)}
-.gal-k{font:500 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a1a1a88}
-.gal-h h2{font:300 clamp(44px,5.4vw,80px)/.95 "Cormorant Garamond",serif;margin:12px 0 10px}
-.gal-h p{font:400 clamp(17px,1.4vw,20px)/1.35 "Cormorant Garamond",serif;color:#1a1a1aaa;max-width:30em;margin:0}
-.gal-nav{display:flex;align-items:center;gap:14px;flex:none}
-.gal-n{font:400 clamp(22px,2vw,28px)/1 "Cormorant Garamond",serif;min-width:80px;text-align:right}
+.gal-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 clamp(18px,4vw,64px) 0 92px;min-height:48px;margin-bottom:18px}
+.gal-h{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.gal-k{display:none}
+.gal-h h2{font:300 clamp(34px,3.2vw,48px)/1 "Cormorant Garamond",serif;margin:0}
+.gal-h p{font:400 clamp(15px,1.2vw,18px)/1.3 "Cormorant Garamond",serif;color:#1a1a1a99;margin:0}
+.gal-nav{display:flex;align-items:center;gap:12px;flex:none}
+.gal-n{font:400 24px/1 "Cormorant Garamond",serif;min-width:72px;text-align:right}
 .gal-n i{font-style:normal;color:#1a1a1a55}
-.gal-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #1a1a1a33;background:none;color:#1A1A1A;font:300 20px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #1a1a1a33;background:none;color:#1A1A1A;font:300 20px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
 .gal-nav button:hover{background:#1A1A1A;color:#EDE8E0}
-.gal-g{flex:1;min-height:0;display:flex;gap:clamp(20px,3vw,48px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,64px);scrollbar-width:none;align-items:flex-start}
+.gal-nav button:disabled{opacity:.3;pointer-events:none}
+.gal-g{flex:1;min-height:0;display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,64px);scrollbar-width:none;align-items:flex-start}
 .gal-g::-webkit-scrollbar{display:none}
-.mood{margin:0;flex:none;scroll-snap-align:start;scroll-margin-left:clamp(18px,4vw,64px);height:100%;display:flex;flex-direction:column}
-.mood:nth-child(even) .mood-v{margin-top:clamp(24px,5vh,48px)}
-.mood-v{align-self:flex-start;position:relative;height:calc(100% - 78px - clamp(24px,5vh,48px));aspect-ratio:9/16;overflow:hidden;background:#d9d2c6;border-radius:2px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.mood-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:filter .6s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.mood.on .mood-v video,.mood:hover .mood-v video{filter:none;transform:scale(1.03)}
+.mood{margin:0;flex:none;scroll-snap-align:start;scroll-margin-left:clamp(18px,4vw,64px);height:100%;display:flex;flex-direction:column;opacity:.62;transition:opacity .5s}
+.mood.on,.mood:hover{opacity:1}
+.mood-v{align-self:flex-start;position:relative;height:calc(100% - 40px);aspect-ratio:9/16;overflow:hidden;background:#d9d2c6;border-radius:3px}
+.mood-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .soon{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#1a1a1a66}
-.mood figcaption{width:0;min-width:100%;display:flex;gap:14px;align-items:baseline;padding:16px 2px 0;font-size:13px;color:#1a1a1a99;max-width:100%}
+.mood figcaption{width:0;min-width:100%;display:flex;gap:10px;align-items:baseline;padding:12px 2px 0;font-size:13px;color:#1a1a1a88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mood figcaption b{font:500 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#1a1a1a66}
-.mood figcaption strong{display:block;font:400 26px/1 "Cormorant Garamond",serif;color:#1A1A1A;margin-bottom:6px}
-.gal-bar{height:1px;background:#1a1a1a1f;margin:clamp(14px,2vh,22px) clamp(18px,4vw,64px) 0;position:relative}
-.gal-bar i{position:absolute;left:0;top:-1px;height:3px;background:#1A1A1A;width:20%;transition:transform .3s}
+.mood figcaption strong{font:400 22px/1 "Cormorant Garamond",serif;color:#1A1A1A;margin-right:8px}
+.mood figcaption > span{overflow:hidden;text-overflow:ellipsis}
+.gal-bar{display:none}
 html.gal-open{overflow:hidden}
 #trabajo .wrap{max-width:1500px}
 #work.grid3{grid-template-columns:1.5fr 1fr 1fr;gap:20px}
@@ -271,7 +272,7 @@ html.gal-open{overflow:hidden}
 .cat .ai{top:auto;bottom:auto;left:auto;right:22px;top:48px}
 .snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#1a1a1a8c;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:7px 10px;cursor:pointer}
 .snd.on{background:#EDE8E0;color:#0d0c0b}
-@media(max-width:600px){.gal-top{flex-direction:column;align-items:flex-start}.gal-nav button{display:none}.gal-n{text-align:left}.mood-v{height:calc(100svh - 410px);max-width:70vw}.mood{height:auto}.mood:nth-child(even) .mood-v{margin-top:0}.gal-g{align-items:flex-start}.mood figcaption strong{font-size:22px}}
+@media(max-width:600px){.gal-top{padding-left:84px;align-items:flex-start;flex-direction:column;gap:6px}.gal-h{flex-direction:column;gap:4px}.gal-nav button{display:none}.gal-n{text-align:left;font-size:20px}.mood-v{height:auto;width:78vw;max-height:calc(100svh - 200px)}.mood{height:auto;opacity:1}}
 </style>
 </head>
 <body>
@@ -504,7 +505,7 @@ html.gal-open{overflow:hidden}
     const g = gal.querySelector('.gal-g'), tiles = [...g.querySelectorAll('.mood')], n = tiles.length, bar = gal.querySelector('.gal-bar i');
     bar.style.width = (100 / n) + '%';
     let cur = -1;
-    const setCur = k => { if (k === cur) return; cur = k; tiles.forEach((t, j) => { t.classList.toggle('on', j === k); const v = t.querySelector('video'); if (v) j === k ? v.play().catch(()=>{}) : v.pause(); }); gal.querySelector('.gal-n').innerHTML = `0${k+1} <i>/ 0${n}</i>`; bar.style.transform = `translateX(${k*100}%)`; };
+    const setCur = k => { if (k === cur) return; cur = k; tiles.forEach((t, j) => { t.classList.toggle('on', j === k); const v = t.querySelector('video'); if (v) j === k ? v.play().catch(()=>{}) : v.pause(); }); gal.querySelector('.gal-n').innerHTML = `0${k+1} <i>/ 0${n}</i>`; gal.querySelector('.gal-p').disabled = k === 0; gal.querySelector('.gal-nx').disabled = k === n - 1; bar.style.transform = `translateX(${k*100}%)`; };
     const pick = () => { const L = g.getBoundingClientRect().left + parseFloat(getComputedStyle(g).paddingLeft); let best = 0, d = 1e9; tiles.forEach((t, j) => { const x = Math.abs(t.getBoundingClientRect().left - L); if (x < d) d = x, best = j; }); if (g.scrollLeft > 4 && g.scrollLeft + g.clientWidth >= g.scrollWidth - 4) best = n - 1; setCur(best); };
     g.onscroll = () => requestAnimationFrame(pick);
     g.onwheel = e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); g.scrollBy({ left: e.deltaY, behavior: 'auto' }); } };
