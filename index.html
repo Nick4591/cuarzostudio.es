@@ -37,7 +37,7 @@ p{margin:0}
 .mark{font:500 12px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:12px;text-decoration:none}
 .mark b{font:300 34px/1 "Cormorant Garamond",serif;letter-spacing:0}
 
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
 nav ul{position:relative}
@@ -251,8 +251,8 @@ html[lang=en] [data-es]{display:none!important}
 .mn-bar i{display:block;height:100%;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
 .sr-snd{position:absolute;z-index:2;right:12px;bottom:14px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#1a1a1a8c;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer}
 .sr-snd.on{background:#EDE8E0;color:#1A1A1A}
-.mn-rail{display:flex;flex-direction:column;gap:12px;align-self:center}
-.mn-rail button{all:unset;position:relative;cursor:pointer;display:block;height:min(135px,calc((100svh - 190px)/5));aspect-ratio:9/16;border-radius:4px;overflow:hidden;opacity:.45;outline:1px solid transparent;outline-offset:3px;transition:opacity .35s,outline-color .35s,transform .35s}
+.mn-rail{display:flex;flex-direction:column;gap:10px;align-self:center}
+.mn-rail button{all:unset;position:relative;cursor:pointer;display:block;height:min(160px,calc((min(100svh - 56px,900px) - 40px)/5));aspect-ratio:9/16;border-radius:5px;overflow:hidden;opacity:.6;outline:1px solid transparent;outline-offset:3px;transition:opacity .35s,outline-color .35s,transform .35s}
 .mn-rail button:hover{opacity:.85;transform:translateX(-3px)}
 .mn-rail button.on{opacity:1;outline-color:#1A1A1A}
 .mn-rail img{width:100%;height:100%;object-fit:cover;display:block}
@@ -292,6 +292,7 @@ html.gal-open{overflow:hidden}
 .ck-n{background:none;color:#1A1A1A;border:1px solid #1a1a1a40}
 .ck-n:hover{background:#1A1A1A;color:#EDE8E0}
 @media(max-width:700px){.ck{flex-direction:column;align-items:stretch;gap:16px}.ck-b{width:100%}}
+#bar,.lockup,#precio,#tfill{will-change:transform}
 </style>
 </head>
 <body>
@@ -610,7 +611,7 @@ html.gal-open{overflow:hidden}
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm && window.gsap && window.ScrollTrigger && window.Lenis) {
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = window.lenis = new Lenis({ lerp: 0.09 });
+    const lenis = window.lenis = new Lenis({ lerp: 0.12 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -668,7 +669,7 @@ html.gal-open{overflow:hidden}
       .from('.lockup em', { x: -30, opacity: 0, letterSpacing: '0.9em', duration: 1.2, ease: 'power3.out', stagger: 0.12 }, 0.4);
 
     // Price band grows from a rounded card to full width
-    gsap.fromTo('#precio', { clipPath: 'inset(0% 6% 0% 6% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#precio', start: 'top 95%', end: 'top 30%', scrub: true } });
+    gsap.fromTo('#precio', { scale: 0.9, borderRadius: 24 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: '#precio', start: 'top 95%', end: 'top 30%', scrub: true } });
 
     // Section headings and intros
     for (const h of document.querySelectorAll('section h2')) {
@@ -707,6 +708,11 @@ html.gal-open{overflow:hidden}
   if (!v) setTimeout(() => c.classList.add('in'), 1200);
   const done = x => { try { localStorage.setItem(k, x); } catch (e) {} c.classList.remove('in'); };
   c.querySelector('.ck-a').onclick = () => done('all'); c.querySelector('.ck-n').onclick = () => done('necessary'); })();
+</script>
+<script>
+(() => { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(()=>{}); else v.pause(); }), { rootMargin: '100px' });
+  const watch = () => document.querySelectorAll('main video[autoplay], #work video').forEach(v => io.observe(v));
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', watch); else watch(); setTimeout(watch, 1500); })();
 </script>
 </body>
 </html>
