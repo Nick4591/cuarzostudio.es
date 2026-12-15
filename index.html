@@ -326,7 +326,7 @@ html.gal-open{overflow:hidden}
         <a class="btn ghost" href="https://instagram.com/cuarzostudio.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>&nbsp; @cuarzostudio.es</a>
       </div>
       </div>
-      <a class="hook" href="#precio"><span class="dot"></span><span data-es>Oferta de lanzamiento: 150 € por anuncio, hasta el 28 de febrero</span><span data-en>Launch offer: €150 per ad, until 28 February</span> →</a>
+      <a class="hook" href="#precio"><span class="dot"></span><span data-es>Oferta de Navidad: 120 € por anuncio, hasta el 14 de enero</span><span data-en>Christmas offer: €120 per ad, until 14 January</span> →</a>
     </div>
   </div>
 
@@ -409,25 +409,25 @@ html.gal-open{overflow:hidden}
   <section id="precio" class="dark">
     <div class="wrap price">
       <div>
-        <h2><span data-es>Oferta de lanzamiento</span><span data-en>Launch offer</span></h2>
-        <div class="big">€<span id="pn">150</span> <s>€290</s></div>
-        <p class="soft" data-es>Por anuncio. Precio de lanzamiento, válido hasta el 28 de febrero.</p>
-        <p class="soft" data-en>Per ad. Launch price, valid until 28 February.</p>
+        <h2><span data-es>Oferta de Navidad</span><span data-en>Christmas offer</span></h2>
+        <div class="big">€<span id="pn">120</span> <s>€240</s></div>
+        <p class="soft" data-es>Por anuncio, en lugar de 240 €. Válido hasta el 14 de enero.</p>
+        <p class="soft" data-en>Per ad, instead of €240. Valid until 14 January.</p>
       </div>
       <div>
         <ul data-es>
           <li>Un anuncio de 5 a 15 segundos, listo para Reels y Stories</li>
           <li>Primer borrador en 1 a 2 días laborables</li>
           <li>2 rondas de cambios incluidas</li>
-          <li>A cambio: tu opinión sincera, publicada como reseña</li>
+          <li>A cambio: una breve reseña y permiso para mostrar tu marca como cliente</li>
         </ul>
         <ul data-en>
           <li>One 5 to 15 second ad, ready for Reels and Stories</li>
           <li>First draft in 1 to 2 working days</li>
           <li>2 rounds of changes included</li>
-          <li>In return: your honest feedback, published as a review</li>
+          <li>In return: a short review and permission to feature your brand as a client</li>
         </ul>
-        <a class="btn" href="mailto:hola@cuarzostudio.es?subject=Oferta%20de%20lanzamiento"><span data-es>Quiero mi anuncio</span><span data-en>Get my ad</span></a>
+        <a class="btn" href="mailto:hola@cuarzostudio.es?subject=Oferta%20de%20Navidad"><span data-es>Quiero mi anuncio</span><span data-en>Get my ad</span></a>
       </div>
     </div>
   </section>
@@ -690,9 +690,9 @@ html.gal-open{overflow:hidden}
     gsap.from('.steps > div', { y: 30, opacity: 0, duration: 0.9, ease: 'power2.out', stagger: 0.12, scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
     gsap.from('.contact a', { y: 30, opacity: 0, duration: 0.9, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: '.contact', start: 'top 88%' } });
 
-    // Price ticks down from 290 to 150
-    const pn = document.getElementById('pn'), o = { v: 290 };
-    gsap.to(o, { v: 150, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#precio', start: 'top 70%' }, onUpdate: () => pn.textContent = Math.round(o.v) });
+    // Price ticks down from 240 to 120
+    const pn = document.getElementById('pn'), o = { v: 240 };
+    gsap.to(o, { v: 120, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#precio', start: 'top 70%' }, onUpdate: () => pn.textContent = Math.round(o.v) });
     gsap.from('.price li', { x: -20, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.price ul', start: 'top 85%' } });
 
     // Buttons lean slightly toward the cursor (desktop only)
