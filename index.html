@@ -227,48 +227,35 @@ html[lang=en] [data-es]{display:none!important}
 .gal::backdrop{background:#0d0c0bdd}
 .gal[open]{animation:galIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes galIn{from{opacity:0}to{opacity:1}}
-.sr-amb{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(70px) saturate(1.3);opacity:.45;transition:background-image .8s,opacity .8s;pointer-events:none}
-.sr-amb::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,transparent 0,#0d0c0b 75%)}
-.gal-x{position:fixed;top:20px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e033;background:#0d0c0b80;color:#EDE8E0;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:3;backdrop-filter:blur(8px);transition:background .3s,color .3s}
+.gal-x{position:fixed;top:20px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e033;background:#0d0c0b;color:#EDE8E0;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:5;transition:background .3s,color .3s}
 .gal-x:hover{background:#EDE8E0;color:#0d0c0b}
 .gal-x:focus{outline:none}.gal-x:focus-visible{outline:2px solid #EDE8E0;outline-offset:3px}
-.reel{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(280px,400px) auto;justify-content:center;align-items:center;gap:clamp(40px,7vw,120px);padding:0 clamp(24px,5vw,80px)}
-.sr-stage{display:flex;flex-direction:column;align-items:center;gap:16px}
-.sr-k{display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ede8e080;margin-bottom:22px}
-.sr-t{font:300 clamp(52px,5.6vw,88px)/.95 "Cormorant Garamond",serif;margin:0 0 14px}
-.sr-d{font:400 clamp(15px,1.2vw,17px)/1.55 Inter,sans-serif;color:#ede8e0bb;margin:0 0 36px;max-width:26em;min-height:3.1em}
-.sr-lab{display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ede8e066;margin-bottom:10px}
-.sr-list{list-style:none;margin:0;padding:0}
-.sr-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;position:relative;color:#ede8e066;transition:color .3s}
-.sr-list button:hover{color:#ede8e0cc}
-.sr-list b{font:500 11px/1 Inter,sans-serif;letter-spacing:.12em;width:22px}
-.sr-list strong{font:400 22px/1.1 "Cormorant Garamond",serif}
-.sr-list small{display:none}
-.sr-list i{position:absolute;left:36px;bottom:3px;height:1px;width:calc(100% - 36px);max-width:160px;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
-.sr-list li.on button{color:#EDE8E0}
-.sr-list li.on b::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#EDE8E0}
-.sr-hint{display:none}
-.sr-player{position:relative;height:min(calc(100svh - 150px),760px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#1a1816;box-shadow:0 40px 120px -20px #000c}
-.sr-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.sr-player video.fade{opacity:0}
-.sr-seg{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:4px}
+.st-k{position:fixed;top:36px;left:88px;z-index:5;font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ede8e080}
+.st{--h:min(calc(100svh - 170px),820px);--w:calc(var(--h)*9/16);position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.st-track{position:relative;width:100%;height:var(--h)}
+.st-s{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);border-radius:10px;overflow:hidden;background:#1a1816;cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
+.st-s video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-s.side{opacity:.4;filter:saturate(.7)}
+.st-s.side:hover{opacity:.7}
+.st-s.far{opacity:0;pointer-events:none}
+.st-s .lbl{position:absolute;left:14px;bottom:14px;z-index:2;font:400 22px/1 "Cormorant Garamond",serif;color:#EDE8E0;opacity:0;transition:opacity .4s}
+.st-s.side .lbl{opacity:1}
+.st-s.on{cursor:default}
+.sr-seg{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:4px;opacity:0;transition:opacity .4s}
+.st-s.on .sr-seg{opacity:1}
 .sr-seg span{flex:1;height:2px;border-radius:2px;background:#ede8e04d;overflow:hidden}
 .sr-seg span i{display:block;height:100%;width:100%;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
-.sr-seg span.done i{transform:none}
-.sr-tap{position:absolute;z-index:1;top:0;bottom:0;width:35%;border:0;background:none;cursor:pointer}
-.sr-tap.l{left:0;cursor:w-resize}.sr-tap.r{right:0;cursor:e-resize}
-.sr-snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#0d0c0b99;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer}
+.sr-snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#0d0c0b99;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.st-s.on .sr-snd{opacity:1;pointer-events:auto}
 .sr-snd.on{background:#EDE8E0;color:#0d0c0b}
-.sr-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
-.sr-nav button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;border:1px solid #ede8e040;background:none;color:#EDE8E0;font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
-.sr-nav button:hover{background:#EDE8E0;color:#0d0c0b}
-.sr-nav .sr-nx{background:#EDE8E0;color:#0d0c0b}
-.sr-nav .sr-nx:hover{background:#fff}
-.sr-p{width:44px;padding:0!important;justify-content:center}
-.sr-n{font:400 14px/1 Inter,sans-serif;color:#ede8e099;letter-spacing:.08em}
-.sr-n b{color:#EDE8E0;font-weight:500}
-.soon{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ede8e066}
-@media(max-width:900px){.reel{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:78px 16px 16px;align-items:start;justify-items:center}.sr-side{width:100%}.sr-k{position:absolute;top:36px;left:84px;margin:0}.sr-t,.sr-d,.sr-lab{display:none}.sr-list{display:flex;gap:6px;overflow-x:auto;border:0;scrollbar-width:none}.sr-list button{display:block;padding:8px 12px;border:1px solid #ede8e033;border-radius:20px;white-space:nowrap}.sr-list b,.sr-list small,.sr-list i,.sr-hint{display:none}.sr-stage{width:100%}.sr-list strong{font-size:18px}.sr-list li.on button{background:#EDE8E0;color:#0d0c0b}.sr-player{height:auto;aspect-ratio:9/16;width:min(100%,calc((100svh - 220px)*9/16))}.sr-nav{width:min(100%,calc((100svh - 220px)*9/16))}}
+.st-cap{display:flex;align-items:center;gap:18px;width:min(92vw,520px);justify-content:space-between}
+.st-cap button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e040;background:none;color:#EDE8E0;font:300 20px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.st-cap button:hover{background:#EDE8E0;color:#0d0c0b}
+.st-t{text-align:center;min-width:0}
+.st-t strong{display:block;font:400 clamp(26px,2.4vw,34px)/1 "Cormorant Garamond",serif;color:#EDE8E0}
+.st-t span.d{display:block;margin-top:6px;font:400 13px/1.4 Inter,sans-serif;color:#ede8e099;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-t em{font-style:normal;font:500 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#ede8e066;margin-right:10px;vertical-align:middle}
+@media(max-width:700px){.st{--h:min(calc(100svh - 240px),calc((100vw - 32px)*16/9));padding-top:40px}.st-k{top:38px;left:84px}}
 html.gal-open{overflow:hidden}
 #trabajo .wrap{max-width:1500px}
 #work.grid3{grid-template-columns:1.5fr 1fr 1fr;gap:20px}
@@ -287,6 +274,19 @@ html.gal-open{overflow:hidden}
 .cat .ai{top:auto;bottom:auto;left:auto;right:22px;top:48px}
 .snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#1a1a1a8c;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:7px 10px;cursor:pointer}
 .snd.on{background:#EDE8E0;color:#0d0c0b}
+
+.ck{position:fixed;z-index:60;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(1100px,calc(100% - 32px));display:flex;align-items:center;gap:clamp(20px,4vw,56px);padding:22px clamp(20px,3vw,36px);background:#EDE8E0;color:#1A1A1A;border:1px solid #1a1a1a1f;border-radius:16px;box-shadow:0 24px 60px -20px #0006;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ck.in{transform:translate(-50%,0)}
+.ck p{margin:0;flex:1;font:400 15px/1.55 Inter,sans-serif;color:#1a1a1acc}
+.ck p strong{display:block;font:400 22px/1.1 "Cormorant Garamond",serif;color:#1A1A1A;margin-bottom:4px}
+.ck p a{color:#1A1A1A;text-decoration:underline;text-underline-offset:3px}
+.ck-b{display:flex;flex-direction:column;gap:8px;flex:none;width:min(260px,100%)}
+.ck-b button{height:44px;border-radius:22px;font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.ck-a{background:#1A1A1A;color:#EDE8E0;border:1px solid #1A1A1A}
+.ck-a:hover{background:#000}
+.ck-n{background:none;color:#1A1A1A;border:1px solid #1a1a1a40}
+.ck-n:hover{background:#1A1A1A;color:#EDE8E0}
+@media(max-width:700px){.ck{flex-direction:column;align-items:stretch;gap:16px}.ck-b{width:100%}}
 </style>
 </head>
 <body>
@@ -372,12 +372,11 @@ html.gal-open{overflow:hidden}
   </section>
 
   <dialog id="gal" class="gal" aria-label="Portfolio" data-lenis-prevent>
-    <div class="sr-amb"></div>
     <button class="gal-x" aria-label="Cerrar / Close">×</button>
-    <div class="reel">
-      <div class="sr-side"><span class="sr-k"></span><h2 class="sr-t"></h2><p class="sr-d"></p><span class="sr-lab"><span data-es>Todos los anuncios</span><span data-en>All ads</span></span><ol class="sr-list"></ol><p class="sr-hint"><span data-es>Cada anuncio muestra un ambiente distinto. Elige uno de la lista o pulsa «Siguiente».</span><span data-en>Each ad shows a different mood. Pick one from the list or press “Next”.</span></p></div>
-      <div class="sr-stage"><div class="sr-player"><div class="sr-seg"></div><video playsinline muted preload="auto"></video><button class="sr-tap l" aria-label="Anterior / Previous"></button><button class="sr-tap r" aria-label="Siguiente / Next"></button><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Activar sonido</span><span data-en>Sound on</span></button></div>
-      <div class="sr-nav"><button class="sr-p" aria-label="Anterior / Previous">←</button><span class="sr-n"></span><button class="sr-nx"></button></div></div>
+    <span class="st-k"></span>
+    <div class="st">
+      <div class="st-track"></div>
+      <div class="st-cap"><button class="sr-p" aria-label="Anterior / Previous">←</button><div class="st-t"></div><button class="sr-nx" aria-label="Siguiente / Next">→</button></div>
     </div>
   </dialog>
 
@@ -508,38 +507,50 @@ html.gal-open{overflow:hidden}
 
   // Category gallery
   const gal = document.getElementById('gal');
-  const vid = gal.querySelector('.sr-player video'), amb = gal.querySelector('.sr-amb'), snd = gal.querySelector('.sr-snd');
-  let moods = [], cur = 0, raf = 0;
+  let moods = [], slides = [], cur = 0, raf = 0;
   const L = (m, k) => `<span data-es>${m.es[k]}</span><span data-en>${m.en[k]}</span>`;
-  const show = k => {
-    const n = moods.length; cur = (k + n) % n; const m = moods[cur];
-    gal.querySelectorAll('.sr-list li').forEach((li, j) => { li.classList.toggle('on', j === cur); li.querySelector('i').style.transform = 'scaleX(0)'; });
-    gal.querySelectorAll('.sr-seg span').forEach((sp, j) => { sp.classList.toggle('done', j < cur); sp.querySelector('i').style.transform = j < cur ? 'none' : 'scaleX(0)'; });
-    gal.querySelector('.sr-t').innerHTML = L(m,0); gal.querySelector('.sr-d').innerHTML = L(m,1); gal.querySelector('.sr-n').innerHTML = `<b>0${cur+1}</b> / 0${n}`; const nx = moods[(cur + 1) % n]; gal.querySelector('.sr-nx').innerHTML = `<span data-es>Siguiente: ${nx.es[0]}</span><span data-en>Next: ${nx.en[0]}</span> →`;
-    if (m.poster) amb.style.backgroundImage = `url(${m.poster})`;
-    vid.classList.add('fade');
-    setTimeout(() => { vid.src = m.video; if (m.poster) vid.poster = m.poster; vid.play().catch(()=>{}); vid.classList.remove('fade'); }, 200);
+  const vidOf = k => slides[k] && slides[k].querySelector('video');
+  const place = () => {
+    const n = slides.length, W = slides[0] ? slides[0].offsetWidth : 300, gap = Math.min(W * 0.78, innerWidth * 0.3);
+    slides.forEach((sl, j) => {
+      let d = j - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      const a = Math.abs(d);
+      sl.classList.toggle('on', d === 0); sl.classList.toggle('side', a === 1); sl.classList.toggle('far', a > 1);
+      sl.style.transform = `translateX(${d * (W * 0.5 + gap)}px) scale(${d === 0 ? 1 : 0.68})`;
+      sl.style.zIndex = 10 - a;
+    });
   };
-  const tick = () => { if (vid.duration) { const f = Math.min(1, vid.currentTime / vid.duration); const sp = gal.querySelectorAll('.sr-seg span')[cur], li = gal.querySelectorAll('.sr-list li')[cur]; if (sp) sp.querySelector('i').style.transform = `scaleX(${f})`; if (li) li.querySelector('i').style.transform = `scaleX(${f})`; } raf = requestAnimationFrame(tick); };
-  vid.addEventListener('ended', () => show(cur + 1));
-  snd.addEventListener('click', () => { vid.muted = !vid.muted; snd.classList.toggle('on', !vid.muted); vid.play().catch(()=>{}); });
-  gal.querySelector('.sr-tap.l').onclick = gal.querySelector('.sr-p').onclick = () => show(cur - 1);
-  gal.querySelector('.sr-tap.r').onclick = gal.querySelector('.sr-nx').onclick = () => show(cur + 1);
+  const show = k => {
+    const n = slides.length; const prev = vidOf(cur); if (prev) { prev.pause(); }
+    cur = (k + n) % n; const m = moods[cur];
+    slides.forEach((sl, j) => sl.querySelectorAll('.sr-seg span i').forEach((x, q) => x.style.transform = q < cur ? 'none' : 'scaleX(0)'));
+    place();
+    gal.querySelector('.st-t').innerHTML = `<strong><em>0${cur+1} / 0${n}</em>${L(m,0)}</strong><span class="d">${L(m,1)}</span>`;
+    const v = vidOf(cur); v.currentTime = 0; v.play().catch(()=>{});
+  };
+  const tick = () => { const v = vidOf(cur); if (v && v.duration) { const x = slides[cur].querySelectorAll('.sr-seg span i')[cur]; if (x) x.style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`; } raf = requestAnimationFrame(tick); };
+  gal.querySelector('.sr-p').onclick = () => show(cur - 1);
+  gal.querySelector('.sr-nx').onclick = () => show(cur + 1);
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  addEventListener('resize', () => { if (gal.open) place(); });
   const openGal = (i) => {
     const w = work[i]; moods = w.moods.filter(m => m.video);
-    gal.querySelector('.sr-k').innerHTML = `${two(w)} · Portfolio`;
-    
-    gal.querySelector('.sr-list').innerHTML = moods.map((m, j) => `<li><button><b>0${j+1}</b><strong>${L(m,0)}</strong><small>${L(m,1)}</small><i></i></button></li>`).join('');
-    gal.querySelectorAll('.sr-list button').forEach((bt, j) => bt.onclick = () => show(j));
-    gal.querySelector('.sr-seg').innerHTML = moods.map(() => '<span><i></i></span>').join('');
-    vid.muted = true; snd.classList.remove('on');
+    gal.querySelector('.st-k').innerHTML = `${two(w)} · ${moods.length} <span data-es>anuncios</span><span data-en>ads</span>`;
+    const seg = moods.map(() => '<span><i></i></span>').join('');
+    const tr = gal.querySelector('.st-track');
+    tr.innerHTML = moods.map((m, j) => `<div class="st-s"><div class="sr-seg">${seg}</div><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata"></video><span class="lbl">${L(m,0)}</span><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Activar sonido</span><span data-en>Sound on</span></button></div>`).join('');
+    slides = [...tr.children];
+    slides.forEach((sl, j) => {
+      sl.addEventListener('click', e => { if (j !== cur && !e.target.closest('.sr-snd')) show(j); });
+      const v = sl.querySelector('video'); v.addEventListener('ended', () => { if (j === cur) show(cur + 1); });
+      const b = sl.querySelector('.sr-snd'); b.addEventListener('click', e => { e.stopPropagation(); const on = v.muted; slides.forEach(x => { x.querySelector('video').muted = !on; x.querySelector('.sr-snd').classList.toggle('on', on); }); v.play().catch(()=>{}); });
+    });
     gal.showModal(); document.documentElement.classList.add('gal-open');
-    show(0); cancelAnimationFrame(raf); tick();
+    cur = 0; requestAnimationFrame(() => show(0)); cancelAnimationFrame(raf); tick();
     if (window.lenis) lenis.stop();
   };
   for (const c of document.querySelectorAll('.cat')) c.addEventListener('click', () => openGal(+c.dataset.cat));
-  gal.addEventListener('close', () => { document.documentElement.classList.remove('gal-open'); vid.pause(); cancelAnimationFrame(raf); if (window.lenis) lenis.start(); });
+  gal.addEventListener('close', () => { document.documentElement.classList.remove('gal-open'); slides.forEach(x => x.querySelector('video').pause()); cancelAnimationFrame(raf); if (window.lenis) lenis.start(); });
   gal.querySelector('.gal-x').addEventListener('click', () => gal.close());
   gal.addEventListener('click', e => { if (e.target === gal) gal.close(); });
 
@@ -693,6 +704,16 @@ html.gal-open{overflow:hidden}
     document.querySelector('h1').style.visibility = 'visible';
   }
 }
+</script>
+  <div class="ck" role="dialog" aria-label="Cookies">
+    <p><strong><span data-es>Cookies</span><span data-en>Cookies</span></strong><span data-es>Usamos solo las cookies técnicas necesarias para que la web funcione. Nada de publicidad ni seguimiento. Más detalles en nuestra <a href="privacidad.html">política de privacidad</a>.</span><span data-en>We only use the technical cookies needed for the site to work. No advertising, no tracking. Details in our <a href="privacidad.html">privacy policy</a>.</span></p>
+    <div class="ck-b"><button class="ck-a"><span data-es>Aceptar</span><span data-en>Accept</span></button><button class="ck-n"><span data-es>Solo necesarias</span><span data-en>Necessary only</span></button></div>
+  </div>
+<script>
+(() => { const k = 'cz-cookies', c = document.querySelector('.ck'); let v = null; try { v = localStorage.getItem(k); } catch (e) {}
+  if (!v) setTimeout(() => c.classList.add('in'), 1200);
+  const done = x => { try { localStorage.setItem(k, x); } catch (e) {} c.classList.remove('in'); };
+  c.querySelector('.ck-a').onclick = () => done('all'); c.querySelector('.ck-n').onclick = () => done('necessary'); })();
 </script>
 </body>
 </html>
