@@ -227,35 +227,40 @@ html[lang=en] [data-es]{display:none!important}
 .gal::backdrop{background:#0d0c0bdd}
 .gal[open]{animation:galIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes galIn{from{opacity:0}to{opacity:1}}
-.gal-x{position:fixed;top:20px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e033;background:#0d0c0b;color:#EDE8E0;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:5;transition:background .3s,color .3s}
-.gal-x:hover{background:#EDE8E0;color:#0d0c0b}
-.gal-x:focus{outline:none}.gal-x:focus-visible{outline:2px solid #EDE8E0;outline-offset:3px}
-.st-k{position:fixed;top:36px;left:88px;z-index:5;font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ede8e080}
-.st{--h:min(calc(100svh - 170px),820px);--w:calc(var(--h)*9/16);position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.st-track{position:relative;width:100%;height:var(--h)}
-.st-s{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);border-radius:10px;overflow:hidden;background:#1a1816;cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
-.st-s video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.st-s.side{opacity:.4;filter:saturate(.7)}
-.st-s.side:hover{opacity:.7}
-.st-s.far{opacity:0;pointer-events:none}
-.st-s .lbl{position:absolute;left:14px;bottom:14px;z-index:2;font:400 22px/1 "Cormorant Garamond",serif;color:#EDE8E0;opacity:0;transition:opacity .4s}
-.st-s.side .lbl{opacity:1}
-.st-s.on{cursor:default}
-.sr-seg{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:4px;opacity:0;transition:opacity .4s}
-.st-s.on .sr-seg{opacity:1}
-.sr-seg span{flex:1;height:2px;border-radius:2px;background:#ede8e04d;overflow:hidden}
-.sr-seg span i{display:block;height:100%;width:100%;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
-.sr-snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#0d0c0b99;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
-.st-s.on .sr-snd{opacity:1;pointer-events:auto}
-.sr-snd.on{background:#EDE8E0;color:#0d0c0b}
-.st-cap{display:flex;align-items:center;gap:18px;width:min(92vw,520px);justify-content:space-between}
-.st-cap button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e040;background:none;color:#EDE8E0;font:300 20px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.st-cap button:hover{background:#EDE8E0;color:#0d0c0b}
-.st-t{text-align:center;min-width:0}
-.st-t strong{display:block;font:400 clamp(26px,2.4vw,34px)/1 "Cormorant Garamond",serif;color:#EDE8E0}
-.st-t span.d{display:block;margin-top:6px;font:400 13px/1.4 Inter,sans-serif;color:#ede8e099;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st-t em{font-style:normal;font:500 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#ede8e066;margin-right:10px;vertical-align:middle}
-@media(max-width:700px){.st{--h:min(calc(100svh - 240px),calc((100vw - 32px)*16/9));padding-top:40px}.st-k{top:38px;left:84px}}
+.gal{background:#EDE8E0!important;color:#1A1A1A!important}
+.gal::backdrop{background:#1a1a1acc}
+.gal-x{position:fixed;top:20px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #1a1a1a33;background:#EDE8E0;color:#1A1A1A;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:5;transition:background .3s,color .3s}
+.gal-x:hover{background:#1A1A1A;color:#EDE8E0}
+.gal-x:focus{outline:none}.gal-x:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px}
+.mn{height:100%;display:grid;grid-template-columns:minmax(320px,520px) auto auto;justify-content:center;align-items:center;gap:clamp(28px,4.5vw,80px);padding:0 clamp(24px,4vw,64px)}
+.mn-txt{max-width:30em}
+.mn-k{display:flex;align-items:center;gap:14px;font:500 11px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1a1a1a80}
+.mn-k::after{content:"";flex:1;height:1px;background:#1a1a1a26}
+.mn-t{font:300 clamp(54px,6vw,96px)/.92 "Cormorant Garamond",serif;margin:26px 0 8px;letter-spacing:-.01em}
+.mn-s{font:italic 400 clamp(19px,1.6vw,23px)/1.3 "Cormorant Garamond",serif;color:#1a1a1aaa;margin:0 0 26px}
+.mn-d{font:400 clamp(15px,1.15vw,16.5px)/1.75 Inter,sans-serif;color:#1a1a1acc;margin:0 0 28px}
+.mn-keys{padding:16px 0;border-top:1px solid #1a1a1a26;border-bottom:1px solid #1a1a1a26;font:400 13px/1.6 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1A1A1A}
+.mn-meta{display:flex;gap:28px;margin-top:16px;font:400 13px/1 Inter,sans-serif;color:#1a1a1a88}
+.mn-meta b{font:400 20px/1 "Cormorant Garamond",serif;color:#1A1A1A;margin-right:6px}
+.mn-fade{animation:mnIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes mnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mn-v{position:relative;height:min(calc(100svh - 96px),860px);aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#d9d2c6;box-shadow:0 40px 80px -30px #1a1a1a66}
+.mn-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.mn-v video.fade{opacity:0}
+.mn-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ede8e033;z-index:2}
+.mn-bar i{display:block;height:100%;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
+.sr-snd{position:absolute;z-index:2;right:12px;bottom:14px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#1a1a1a8c;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer}
+.sr-snd.on{background:#EDE8E0;color:#1A1A1A}
+.mn-rail{display:flex;flex-direction:column;gap:12px;align-self:center}
+.mn-rail button{all:unset;position:relative;cursor:pointer;display:block;height:min(135px,calc((100svh - 190px)/5));aspect-ratio:9/16;border-radius:4px;overflow:hidden;opacity:.45;outline:1px solid transparent;outline-offset:3px;transition:opacity .35s,outline-color .35s,transform .35s}
+.mn-rail button:hover{opacity:.85;transform:translateX(-3px)}
+.mn-rail button.on{opacity:1;outline-color:#1A1A1A}
+.mn-rail img{width:100%;height:100%;object-fit:cover;display:block}
+.mn-rail span{position:absolute;left:6px;bottom:5px;font:500 10px/1 Inter,sans-serif;letter-spacing:.1em;color:#EDE8E0;text-shadow:0 1px 4px #0008}
+.mn-nav{display:flex;gap:10px;margin-top:30px}
+.mn-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #1a1a1a33;background:none;color:#1A1A1A;font:300 18px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.mn-nav button:hover{background:#1A1A1A;color:#EDE8E0}
+@media(max-width:900px){.gal{overflow-y:auto!important}.mn{height:auto;grid-template-columns:1fr;justify-items:center;gap:18px;padding:84px 16px 32px}.mn-v{order:1;height:auto;width:min(100%,calc((100svh - 230px)*9/16))}.mn-rail{order:2;flex-direction:row;overflow-x:auto;max-width:100%}.mn-rail button{height:92px}.mn-txt{order:3}.mn-t{margin-top:18px;font-size:52px}.mn-nav{display:none}}
 html.gal-open{overflow:hidden}
 #trabajo .wrap{max-width:1500px}
 #work.grid3{grid-template-columns:1.5fr 1fr 1fr;gap:20px}
@@ -373,10 +378,10 @@ html.gal-open{overflow:hidden}
 
   <dialog id="gal" class="gal" aria-label="Portfolio" data-lenis-prevent>
     <button class="gal-x" aria-label="Cerrar / Close">×</button>
-    <span class="st-k"></span>
-    <div class="st">
-      <div class="st-track"></div>
-      <div class="st-cap"><button class="sr-p" aria-label="Anterior / Previous">←</button><div class="st-t"></div><button class="sr-nx" aria-label="Siguiente / Next">→</button></div>
+    <div class="mn">
+      <div class="mn-txt"></div>
+      <div class="mn-v"><video playsinline muted preload="auto"></video><div class="mn-bar"><i></i></div><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Activar sonido</span><span data-en>Sound on</span></button></div>
+      <div class="mn-rail"></div>
     </div>
   </dialog>
 
@@ -478,11 +483,11 @@ html.gal-open{overflow:hidden}
   // PORTFOLIO. Each category opens a gallery of moods. To add an ad: set video:'video/joy-noche.mp4' (and optional poster:'img/....jpg').
   const work = [
     {id:'joyeria', es:'Joyería', en:'Jewelry', cover:'video/joy-origen-card.mp4', coverPoster:'img/joy-origen-card.jpg', coverAi:true, moods:[
-      {es:['Invierno','Una escena de temporada que cuenta una historia.'], en:['Winter','A seasonal scene that tells a story.'], video:'video/joy-invierno.mp4', poster:'img/joy-invierno.jpg', ai:true},
-      {es:['Ritual','Lento, íntimo, romántico.'], en:['Ritual','Slow, intimate, romantic.'], video:'video/joy-ritual.mp4', poster:'img/joy-ritual.jpg', ai:true},
-      {es:['Impacto','La piedra, de cerca y con fuerza.'], en:['Impact','The stone, up close and bold.'], video:'video/joy-impacto.mp4', poster:'img/joy-impacto.jpg', ai:true},
-      {es:['Luz','Luz de día, fresco y limpio.'], en:['Daylight','Fresh, clean daylight.'], video:'video/joy-luz.mp4', poster:'img/joy-luz.jpg', ai:true},
-      {es:['Origen','El oro se funde, la luz se vuelve diamante.'], en:['Origin','Gold melts, light turns into a diamond.'], video:'video/joy-origen-reel.mp4', poster:'img/joy-origen-reel.jpg', ai:true}]},
+      {es:['Invierno','Una escena de temporada que cuenta una historia.'], en:['Winter','A seasonal scene that tells a story.'], video:'video/joy-invierno.mp4', note:{es:'Un coupé clásico avanza entre abetos nevados, con un árbol de Navidad atado al techo. Por la ventanilla asoma una muñeca, y en ella una pulsera de oro rosa que atrapa la luz fría del invierno. Una pequeña historia de temporada donde la joya es la protagonista.', en:'A classic coupé drives through snowy firs with a Christmas tree tied to the roof. A wrist rests out of the window, and on it a rose-gold bracelet catches the cold winter light. A small seasonal story where the jewelry is the hero.'}, keys:{es:'Pulsera · Nieve · Coupé clásico · Narrativa', en:'Bracelet · Snow · Classic coupé · Narrative'}, dur:12, poster:'img/joy-invierno.jpg', ai:true},
+      {es:['Ritual','Lento, íntimo, romántico.'], en:['Ritual','Slow, intimate, romantic.'], video:'video/joy-ritual.mp4', note:{es:'Un busto negro pulido, luz ámbar y un collar con colgante de esmeralda. La cámara se acerca despacio, casi en silencio, hasta la textura del oro trenzado. Un ritmo pausado pensado para marcas que venden emoción y no prisa.', en:'A polished black bust, amber light and a necklace with an emerald pendant. The camera moves in slowly, almost in silence, down to the texture of the braided gold. A calm rhythm for brands that sell emotion, not urgency.'}, keys:{es:'Collar · Esmeralda · Luz ámbar · Íntimo', en:'Necklace · Emerald · Amber light · Intimate'}, dur:15, poster:'img/joy-ritual.jpg', ai:true},
+      {es:['Impacto','La piedra, de cerca y con fuerza.'], en:['Impact','The stone, up close and bold.'], video:'video/joy-impacto.mp4', note:{es:'Un estuche de terciopelo, una luz de día que entra en diagonal y un diamante talla esmeralda. Planos macro cortos que revelan cada faceta, al estilo de las grandes maisons. Para el momento en que la pieza tiene que convencer sola.', en:'A velvet box, a shaft of daylight and an emerald-cut diamond. Short macro shots reveal every facet, in the style of the great maisons. For the moment the piece has to win the viewer on its own.'}, keys:{es:'Anillo · Talla esmeralda · Terciopelo · Macro', en:'Ring · Emerald cut · Velvet · Macro'}, dur:20, poster:'img/joy-impacto.jpg', ai:true},
+      {es:['Luz','Luz de día, fresco y limpio.'], en:['Daylight','Fresh, clean daylight.'], video:'video/joy-luz.mp4', note:{es:'Pendientes con diamante en forma de gota sobre un fondo claro y suave. Luz natural, sin artificios, y un movimiento ligero que deja respirar el brillo. Fresco, limpio y fácil de llevar, como una mañana de domingo.', en:'Pear-shaped diamond earrings on a soft, light backdrop. Natural light, no tricks, and gentle movement that lets the sparkle breathe. Fresh, clean and easy to wear, like a Sunday morning.'}, keys:{es:'Pendientes · Talla pera · Luz natural · Fresco', en:'Earrings · Pear cut · Natural light · Fresh'}, dur:12, poster:'img/joy-luz.jpg', ai:true},
+      {es:['Origen','El oro se funde, la luz se vuelve diamante.'], en:['Origin','Gold melts, light turns into a diamond.'], video:'video/joy-origen-reel.mp4', note:{es:'Una gota de oro líquido cae sobre cristal negro y se convierte en el aro. Una gota de agua se cristaliza en diamante y las garras se cierran. El nacimiento de una joya, contado en nueve segundos.', en:'A drop of liquid gold falls onto black glass and becomes the band. A water drop crystallises into a diamond and the prongs close. The birth of a piece of jewelry, told in nine seconds.'}, keys:{es:'Anillo · Oro líquido · Cristal negro · Creación', en:'Ring · Liquid gold · Black glass · Creation'}, dur:9, poster:'img/joy-origen-reel.jpg', ai:true}]},
     {id:'cosmetica', es:'Cosmética', en:'Cosmetics', cover:'', soon:true, moods:[
       {es:['Pureza','Blanco, agua, piel limpia.'], en:['Purity','White, water, clean skin.'], video:''},
       {es:['Textura','Macro de la fórmula en movimiento.'], en:['Texture','Macro of the formula in motion.'], video:''},
@@ -507,50 +512,36 @@ html.gal-open{overflow:hidden}
 
   // Category gallery
   const gal = document.getElementById('gal');
-  let moods = [], slides = [], cur = 0, raf = 0;
+  let moods = [], cat = null, cur = 0, raf = 0;
   const L = (m, k) => `<span data-es>${m.es[k]}</span><span data-en>${m.en[k]}</span>`;
-  const vidOf = k => slides[k] && slides[k].querySelector('video');
-  const place = () => {
-    const n = slides.length, W = slides[0] ? slides[0].offsetWidth : 300, gap = Math.min(W * 0.78, innerWidth * 0.3);
-    slides.forEach((sl, j) => {
-      let d = j - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
-      const a = Math.abs(d);
-      sl.classList.toggle('on', d === 0); sl.classList.toggle('side', a === 1); sl.classList.toggle('far', a > 1);
-      sl.style.transform = `translateX(${d * (W * 0.5 + gap)}px) scale(${d === 0 ? 1 : 0.68})`;
-      sl.style.zIndex = 10 - a;
-    });
-  };
+  const B = o => `<span data-es>${o.es}</span><span data-en>${o.en}</span>`;
+  const vid = gal.querySelector('.mn-v video'), snd = gal.querySelector('.sr-snd'), bar = gal.querySelector('.mn-bar i');
   const show = k => {
-    const n = slides.length; const prev = vidOf(cur); if (prev) { prev.pause(); }
-    cur = (k + n) % n; const m = moods[cur];
-    slides.forEach((sl, j) => sl.querySelectorAll('.sr-seg span i').forEach((x, q) => x.style.transform = q < cur ? 'none' : 'scaleX(0)'));
-    place();
-    gal.querySelector('.st-t').innerHTML = `<strong><em>0${cur+1} / 0${n}</em>${L(m,0)}</strong><span class="d">${L(m,1)}</span>`;
-    const v = vidOf(cur); v.currentTime = 0; v.play().catch(()=>{});
+    const n = moods.length; cur = (k + n) % n; const m = moods[cur];
+    gal.querySelectorAll('.mn-rail button').forEach((b, j) => b.classList.toggle('on', j === cur));
+    const t = gal.querySelector('.mn-txt');
+    t.innerHTML = `<div class="mn-fade"><span class="mn-k"><span>${B(cat)} · Nº 0${cur+1}</span></span><h2 class="mn-t">${L(m,0)}</h2><p class="mn-s">${L(m,1)}</p>${m.note ? `<p class="mn-d">${B(m.note)}</p>` : ''}${m.keys ? `<div class="mn-keys">${B(m.keys)}</div>` : ''}<div class="mn-meta">${m.dur ? `<span><b>${m.dur} s</b><span data-es>duración</span><span data-en>length</span></span>` : ''}<span><b>9:16</b>Reels · TikTok</span><span><b>0${cur+1}</b>/ 0${n}</span></div><div class="mn-nav"><button class="mn-p" aria-label="Anterior / Previous">←</button><button class="mn-nx" aria-label="Siguiente / Next">→</button></div></div>`;
+    t.querySelector('.mn-p').onclick = () => show(cur - 1); t.querySelector('.mn-nx').onclick = () => show(cur + 1);
+    vid.classList.add('fade');
+    setTimeout(() => { vid.src = m.video; if (m.poster) vid.poster = m.poster; vid.play().catch(()=>{}); vid.classList.remove('fade'); }, 180);
   };
-  const tick = () => { const v = vidOf(cur); if (v && v.duration) { const x = slides[cur].querySelectorAll('.sr-seg span i')[cur]; if (x) x.style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`; } raf = requestAnimationFrame(tick); };
-  gal.querySelector('.sr-p').onclick = () => show(cur - 1);
-  gal.querySelector('.sr-nx').onclick = () => show(cur + 1);
-  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
-  addEventListener('resize', () => { if (gal.open) place(); });
+  const tick = () => { if (vid.duration) bar.style.transform = `scaleX(${Math.min(1, vid.currentTime / vid.duration)})`; raf = requestAnimationFrame(tick); };
+  vid.addEventListener('ended', () => show(cur + 1));
+  snd.addEventListener('click', () => { vid.muted = !vid.muted; snd.classList.toggle('on', !vid.muted); vid.play().catch(()=>{}); });
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(cur + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(cur - 1); } });
   const openGal = (i) => {
-    const w = work[i]; moods = w.moods.filter(m => m.video);
-    gal.querySelector('.st-k').innerHTML = `${two(w)} · ${moods.length} <span data-es>anuncios</span><span data-en>ads</span>`;
-    const seg = moods.map(() => '<span><i></i></span>').join('');
-    const tr = gal.querySelector('.st-track');
-    tr.innerHTML = moods.map((m, j) => `<div class="st-s"><div class="sr-seg">${seg}</div><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata"></video><span class="lbl">${L(m,0)}</span><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Activar sonido</span><span data-en>Sound on</span></button></div>`).join('');
-    slides = [...tr.children];
-    slides.forEach((sl, j) => {
-      sl.addEventListener('click', e => { if (j !== cur && !e.target.closest('.sr-snd')) show(j); });
-      const v = sl.querySelector('video'); v.addEventListener('ended', () => { if (j === cur) show(cur + 1); });
-      const b = sl.querySelector('.sr-snd'); b.addEventListener('click', e => { e.stopPropagation(); const on = v.muted; slides.forEach(x => { x.querySelector('video').muted = !on; x.querySelector('.sr-snd').classList.toggle('on', on); }); v.play().catch(()=>{}); });
-    });
+    cat = work[i]; moods = cat.moods.filter(m => m.video);
+    const rail = gal.querySelector('.mn-rail');
+    rail.innerHTML = moods.map((m, j) => `<button aria-label="${m.es[0]}"><img src="${m.poster || ''}" alt="" loading="lazy"><span>0${j+1}</span></button>`).join('');
+    let hv;
+    rail.querySelectorAll('button').forEach((b, j) => { b.onclick = () => show(j); b.onmouseenter = () => { clearTimeout(hv); hv = setTimeout(() => { if (j !== cur) show(j); }, 220); }; b.onmouseleave = () => clearTimeout(hv); });
+    vid.muted = true; snd.classList.remove('on');
     gal.showModal(); document.documentElement.classList.add('gal-open');
-    cur = 0; requestAnimationFrame(() => show(0)); cancelAnimationFrame(raf); tick();
+    show(0); cancelAnimationFrame(raf); tick();
     if (window.lenis) lenis.stop();
   };
   for (const c of document.querySelectorAll('.cat')) c.addEventListener('click', () => openGal(+c.dataset.cat));
-  gal.addEventListener('close', () => { document.documentElement.classList.remove('gal-open'); slides.forEach(x => x.querySelector('video').pause()); cancelAnimationFrame(raf); if (window.lenis) lenis.start(); });
+  gal.addEventListener('close', () => { document.documentElement.classList.remove('gal-open'); vid.pause(); cancelAnimationFrame(raf); if (window.lenis) lenis.start(); });
   gal.querySelector('.gal-x').addEventListener('click', () => gal.close());
   gal.addEventListener('click', e => { if (e.target === gal) gal.close(); });
 
