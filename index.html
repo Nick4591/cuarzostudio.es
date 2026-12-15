@@ -239,7 +239,13 @@ html[lang=en] [data-es]{display:none!important}
 .mn-t{font:300 clamp(54px,6vw,96px)/.92 "Cormorant Garamond",serif;margin:26px 0 8px;letter-spacing:-.01em}
 .mn-s{font:italic 400 clamp(19px,1.6vw,23px)/1.3 "Cormorant Garamond",serif;color:#1a1a1aaa;margin:0 0 26px}
 .mn-d{font:400 clamp(15px,1.15vw,16.5px)/1.75 Inter,sans-serif;color:#1a1a1acc;margin:0 0 28px}
-.mn-keys{padding:16px 0;border-top:1px solid #1a1a1a26;border-bottom:1px solid #1a1a1a26;font:400 13px/1.6 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1A1A1A}
+.mn-keys{position:relative;padding:22px 0 20px;border-top:1px solid #1a1a1a26;border-bottom:1px solid #1a1a1a26}
+.mn-keys::before{content:attr(data-l);position:absolute;top:-7px;left:0;padding-right:12px;background:#EDE8E0;font:500 10px/14px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#1a1a1a80}
+.mn-keys ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.mn-keys li{display:flex;align-items:center;font:italic 400 clamp(21px,1.8vw,26px)/1.15 "Cormorant Garamond",serif;color:#1A1A1A;opacity:0;transform:translateY(8px);animation:kIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+.mn-keys li+li::before{content:"";width:6px;height:6px;margin:0 14px;transform:rotate(45deg);background:#b08d57;flex:none}
+.mn-keys li:nth-child(2){animation-delay:.1s}.mn-keys li:nth-child(3){animation-delay:.2s}.mn-keys li:nth-child(4){animation-delay:.3s}
+@keyframes kIn{to{opacity:1;transform:none}}
 .mn-meta{display:flex;gap:28px;margin-top:16px;font:400 13px/1 Inter,sans-serif;color:#1a1a1a88}
 .mn-meta b{font:400 20px/1 "Cormorant Garamond",serif;color:#1A1A1A;margin-right:6px}
 .mn-fade{animation:mnIn .6s cubic-bezier(.2,.8,.2,1)}
@@ -523,7 +529,7 @@ html.gal-open{overflow:hidden}
     const n = moods.length; cur = (k + n) % n; const m = moods[cur];
     gal.querySelectorAll('.mn-rail button').forEach((b, j) => b.classList.toggle('on', j === cur));
     const t = gal.querySelector('.mn-txt');
-    t.innerHTML = `<div class="mn-fade"><span class="mn-k"><span>${B(cat)} · Nº 0${cur+1}</span></span><h2 class="mn-t">${L(m,0)}</h2><p class="mn-s">${L(m,1)}</p>${m.note ? `<p class="mn-d">${B(m.note)}</p>` : ''}${m.keys ? `<div class="mn-keys">${B(m.keys)}</div>` : ''}<div class="mn-meta">${m.dur ? `<span><b>${m.dur} s</b><span data-es>duración</span><span data-en>length</span></span>` : ''}<span><b>9:16</b>Reels · TikTok</span><span><b>0${cur+1}</b>/ 0${n}</span></div><div class="mn-nav"><button class="mn-p" aria-label="Anterior / Previous">←</button><button class="mn-nx" aria-label="Siguiente / Next">→</button></div></div>`;
+    t.innerHTML = `<div class="mn-fade"><span class="mn-k"><span>${B(cat)} · Nº 0${cur+1}</span></span><h2 class="mn-t">${L(m,0)}</h2><p class="mn-s">${L(m,1)}</p>${m.note ? `<p class="mn-d">${B(m.note)}</p>` : ''}${m.keys ? `<div class="mn-keys" data-l="${document.documentElement.lang === 'en' ? 'Key notes' : 'Notas'}"><ul data-es>${m.keys.es.split(' · ').map(x => `<li>${x}</li>`).join('')}</ul><ul data-en>${m.keys.en.split(' · ').map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}<div class="mn-meta">${m.dur ? `<span><b>${m.dur} s</b><span data-es>duración</span><span data-en>length</span></span>` : ''}<span><b>9:16</b>Reels · TikTok</span><span><b>0${cur+1}</b>/ 0${n}</span></div><div class="mn-nav"><button class="mn-p" aria-label="Anterior / Previous">←</button><button class="mn-nx" aria-label="Siguiente / Next">→</button></div></div>`;
     t.querySelector('.mn-p').onclick = () => show(cur - 1); t.querySelector('.mn-nx').onclick = () => show(cur + 1);
     vid.classList.add('fade');
     setTimeout(() => { vid.src = m.video; if (m.poster) vid.poster = m.poster; vid.play().catch(()=>{}); vid.classList.remove('fade'); }, 180);
