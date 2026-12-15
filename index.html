@@ -232,7 +232,8 @@ html[lang=en] [data-es]{display:none!important}
 .gal-x{position:fixed;top:20px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ede8e033;background:#0d0c0b80;color:#EDE8E0;font:300 28px/1 Inter,sans-serif;cursor:pointer;z-index:3;backdrop-filter:blur(8px);transition:background .3s,color .3s}
 .gal-x:hover{background:#EDE8E0;color:#0d0c0b}
 .gal-x:focus{outline:none}.gal-x:focus-visible{outline:2px solid #EDE8E0;outline-offset:3px}
-.reel{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(300px,1fr) auto minmax(0,.35fr);align-items:center;gap:clamp(32px,5vw,96px);padding:0 clamp(24px,5vw,80px)}
+.reel{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(300px,440px) auto;justify-content:center;align-items:center;gap:clamp(40px,7vw,120px);padding:0 clamp(24px,5vw,80px)}
+.sr-stage{display:flex;flex-direction:column;align-items:center;gap:16px}
 .sr-k{display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ede8e080;margin-bottom:22px}
 .sr-t{font:300 clamp(48px,5.5vw,84px)/.95 "Cormorant Garamond",serif;margin:0 0 28px}
 .sr-list{list-style:none;margin:0;padding:0;border-top:1px solid #ede8e01f}
@@ -244,8 +245,8 @@ html[lang=en] [data-es]{display:none!important}
 .sr-list i{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#EDE8E0;transform:scaleX(0);transform-origin:left}
 .sr-list li.on button{color:#EDE8E0}
 .sr-list li.on small{max-height:60px;margin-top:6px}
-.sr-hint{margin-top:22px;font:400 13px/1.4 Inter,sans-serif;color:#ede8e066}
-.sr-player{position:relative;height:min(82vh,820px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1816;box-shadow:0 40px 120px -20px #000c}
+.sr-hint{margin-top:22px;font:400 13px/1.5 Inter,sans-serif;color:#ede8e080}
+.sr-player{position:relative;height:min(calc(100svh - 150px),780px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1816;box-shadow:0 40px 120px -20px #000c}
 .sr-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 .sr-player video.fade{opacity:0}
 .sr-seg{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:4px}
@@ -256,14 +257,16 @@ html[lang=en] [data-es]{display:none!important}
 .sr-tap.l{left:0;cursor:w-resize}.sr-tap.r{right:0;cursor:e-resize}
 .sr-snd{position:absolute;z-index:2;right:12px;bottom:12px;font:500 11px/1 Inter,sans-serif;color:#EDE8E0;background:#0d0c0b99;backdrop-filter:blur(6px);border:1px solid #ede8e033;border-radius:20px;padding:8px 12px;cursor:pointer}
 .sr-snd.on{background:#EDE8E0;color:#0d0c0b}
-.sr-nav{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.sr-n{font:300 clamp(40px,4vw,64px)/1 "Cormorant Garamond",serif}
-.sr-n i{font-style:normal;color:#ede8e055;font-size:.5em}
-.sr-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #ede8e033;background:none;color:#EDE8E0;font:300 20px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.sr-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.sr-nav button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;border:1px solid #ede8e040;background:none;color:#EDE8E0;font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
 .sr-nav button:hover{background:#EDE8E0;color:#0d0c0b}
-.sr-btns{display:flex;gap:10px}
+.sr-nav .sr-nx{background:#EDE8E0;color:#0d0c0b}
+.sr-nav .sr-nx:hover{background:#fff}
+.sr-p{width:44px;padding:0!important;justify-content:center}
+.sr-n{font:400 14px/1 Inter,sans-serif;color:#ede8e099;letter-spacing:.08em}
+.sr-n b{color:#EDE8E0;font-weight:500}
 .soon{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ede8e066}
-@media(max-width:900px){.reel{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:78px 16px 16px;align-items:start;justify-items:center}.sr-side{width:100%}.sr-k{position:absolute;top:36px;left:84px;margin:0}.sr-t{display:none}.sr-list{display:flex;gap:6px;overflow-x:auto;border:0;scrollbar-width:none}.sr-list button{display:block;padding:8px 12px;border:1px solid #ede8e033;border-radius:20px;white-space:nowrap}.sr-list b,.sr-list small,.sr-list i,.sr-hint,.sr-nav{display:none}.sr-list strong{font-size:18px}.sr-list li.on button{background:#EDE8E0;color:#0d0c0b}.sr-player{height:auto;width:min(100%,calc((100svh - 150px)*9/16))}}
+@media(max-width:900px){.reel{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:78px 16px 16px;align-items:start;justify-items:center}.sr-side{width:100%}.sr-k{position:absolute;top:36px;left:84px;margin:0}.sr-t{display:none}.sr-list{display:flex;gap:6px;overflow-x:auto;border:0;scrollbar-width:none}.sr-list button{display:block;padding:8px 12px;border:1px solid #ede8e033;border-radius:20px;white-space:nowrap}.sr-list b,.sr-list small,.sr-list i,.sr-hint{display:none}.sr-stage{width:100%}.sr-list strong{font-size:18px}.sr-list li.on button{background:#EDE8E0;color:#0d0c0b}.sr-player{height:auto;width:min(100%,calc((100svh - 220px)*9/16))}.sr-nav{width:min(100%,calc((100svh - 220px)*9/16))}}
 html.gal-open{overflow:hidden}
 #trabajo .wrap{max-width:1500px}
 #work.grid3{grid-template-columns:1.5fr 1fr 1fr;gap:20px}
@@ -370,9 +373,9 @@ html.gal-open{overflow:hidden}
     <div class="sr-amb"></div>
     <button class="gal-x" aria-label="Cerrar / Close">×</button>
     <div class="reel">
-      <div class="sr-side"><span class="sr-k"></span><h2 class="sr-t"></h2><ol class="sr-list"></ol><p class="sr-hint"><span data-es>Haz clic en un ambiente, o deja que se reproduzcan uno tras otro.</span><span data-en>Click a mood, or let them play one after another.</span></p></div>
-      <div class="sr-player"><div class="sr-seg"></div><video playsinline muted preload="auto"></video><button class="sr-tap l" aria-label="Anterior / Previous"></button><button class="sr-tap r" aria-label="Siguiente / Next"></button><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Sonido</span><span data-en>Sound</span></button></div>
-      <div class="sr-nav"><span class="sr-n"></span><div class="sr-btns"><button class="sr-p" aria-label="Anterior / Previous">←</button><button class="sr-nx" aria-label="Siguiente / Next">→</button></div></div>
+      <div class="sr-side"><span class="sr-k"></span><h2 class="sr-t"></h2><ol class="sr-list"></ol><p class="sr-hint"><span data-es>Cada anuncio muestra un ambiente distinto. Elige uno de la lista o pulsa «Siguiente».</span><span data-en>Each ad shows a different mood. Pick one from the list or press “Next”.</span></p></div>
+      <div class="sr-stage"><div class="sr-player"><div class="sr-seg"></div><video playsinline muted preload="auto"></video><button class="sr-tap l" aria-label="Anterior / Previous"></button><button class="sr-tap r" aria-label="Siguiente / Next"></button><button class="sr-snd" aria-label="Sonido / Sound">♪ <span data-es>Activar sonido</span><span data-en>Sound on</span></button></div>
+      <div class="sr-nav"><button class="sr-p" aria-label="Anterior / Previous">←</button><span class="sr-n"></span><button class="sr-nx"></button></div></div>
     </div>
   </dialog>
 
@@ -510,7 +513,7 @@ html.gal-open{overflow:hidden}
     const n = moods.length; cur = (k + n) % n; const m = moods[cur];
     gal.querySelectorAll('.sr-list li').forEach((li, j) => { li.classList.toggle('on', j === cur); li.querySelector('i').style.transform = 'scaleX(0)'; });
     gal.querySelectorAll('.sr-seg span').forEach((sp, j) => { sp.classList.toggle('done', j < cur); sp.querySelector('i').style.transform = j < cur ? 'none' : 'scaleX(0)'; });
-    gal.querySelector('.sr-n').innerHTML = `0${cur+1}<i> / 0${n}</i>`;
+    gal.querySelector('.sr-n').innerHTML = `<b>0${cur+1}</b> / 0${n}`; const nx = moods[(cur + 1) % n]; gal.querySelector('.sr-nx').innerHTML = `<span data-es>Siguiente: ${nx.es[0]}</span><span data-en>Next: ${nx.en[0]}</span> →`;
     if (m.poster) amb.style.backgroundImage = `url(${m.poster})`;
     vid.classList.add('fade');
     setTimeout(() => { vid.src = m.video; if (m.poster) vid.poster = m.poster; vid.play().catch(()=>{}); vid.classList.remove('fade'); }, 200);
@@ -523,7 +526,7 @@ html.gal-open{overflow:hidden}
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
   const openGal = (i) => {
     const w = work[i]; moods = w.moods.filter(m => m.video);
-    gal.querySelector('.sr-k').innerHTML = `${two(w)} · ${moods.length} <span data-es>anuncios</span><span data-en>ads</span>`;
+    gal.querySelector('.sr-k').innerHTML = `Portfolio · ${moods.length} <span data-es>anuncios</span><span data-en>ads</span>`;
     gal.querySelector('.sr-t').innerHTML = two(w);
     gal.querySelector('.sr-list').innerHTML = moods.map((m, j) => `<li><button><b>0${j+1}</b><strong>${L(m,0)}</strong><small>${L(m,1)}</small><i></i></button></li>`).join('');
     gal.querySelectorAll('.sr-list button').forEach((bt, j) => bt.onclick = () => show(j));
